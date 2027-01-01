@@ -127,7 +127,10 @@ describe('CSS for articles', () => {
     expect(edit.error).toBeUndefined()
     expect(edit.skipped).toContain('@import')
     expect(edit.design.customCss).toContain('font-size: 24px')
-    expect(edit.design.customCss).toContain('color: #543210')
+    // CSSOM can serialize the same color as hex or rgb. Check what the reader gets.
+    const host = document.createElement('div')
+    host.innerHTML = createWechatArticle('<p>正文</p>', { design: edit.design }).html
+    expect(host.querySelector<HTMLElement>('.wechat-article')?.style.color).toBe('rgb(84, 50, 16)')
     expect(edit.design.customCss).not.toMatch(/url|@import|toolbar|blue|960px|Test/)
   })
   it('keeps global UI selectors out, warns for partial support and rejects invalid or external resources', () => {

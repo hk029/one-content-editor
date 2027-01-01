@@ -78,6 +78,23 @@ describe('Markdown rendering and block preparation', () => {
     expect(html).not.toContain('<script>')
   })
 
+  it('keeps safe article markup and drops interactive attributes when HTML is enabled', () => {
+    const source = [
+      '<figure><img src="snow.png" alt="雪夜"><figcaption>湖心亭</figcaption></figure>',
+      '',
+      '按 <kbd onclick="print()">Enter</kbd>，阅读 [原文](https://example.org/)。',
+      '',
+      '<iframe title="preview"></iframe>',
+    ].join('\n')
+    const root = document.createElement('div')
+    root.innerHTML = renderMarkdown(source, true)
+    expect(root.querySelector('figure img')?.getAttribute('alt')).toBe('雪夜')
+    expect(root.querySelector('figcaption')?.textContent).toBe('湖心亭')
+    expect(root.querySelector('kbd')?.textContent).toBe('Enter')
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('https://example.org/')
+    expect(root.querySelector('iframe, [onclick]')).toBeNull()
+  })
+
   it('supports bold text immediately followed by Chinese text', () => {
     const html = renderMarkdown(
       '**真正应该买的时候我怂了，不该买的时候反而特别勇敢。**如果当时能严格执行计划。',

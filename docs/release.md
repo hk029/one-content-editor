@@ -8,11 +8,16 @@
 
 ```sh
 npm ci
+npm audit
 npm run verify
 npm run package:source
 ```
 
+`npm audit` 检查完整依赖树，包括为本机工作台提供服务的 Vite。可另用 `npm audit --omit=dev` 单独查看随页面运行的依赖。
+
 `npm run verify` 依次运行测试、类型检查、生产构建、第三方许可清单核对和打包检查。`npm run package:source` 将清单中的文件打入 ZIP 并在内存中解压，逐项比对内容。
+
+测试环境的 `jsdom` 暂时固定使用 `cssstyle@5.3.5`。5.3.6 和 5.3.7 在解析含 `background` 和后续声明的行内样式时会丢失属性。解除这个限制前，复查引用对齐、行内代码底色和自定义 CSS 三组测试。
 
 | 产物 | 内容 |
 | --- | --- |

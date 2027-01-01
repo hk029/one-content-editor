@@ -30,7 +30,7 @@
 | `argparse` | 2.0.1 | 传递依赖 | Python-2.0 |
 | `commander` | 15.0.0 | 传递依赖 | MIT |
 | `crelt` | 1.0.7 | 传递依赖 | MIT |
-| `dompurify` | 3.4.17 | 直接依赖 | (MPL-2.0 OR Apache-2.0) |
+| `dompurify` | 3.5.3 | 直接依赖 | (MPL-2.0 OR Apache-2.0) |
 | `entities` | 4.5.0 | 传递依赖 | BSD-2-Clause |
 | `fflate` | 0.8.4 | 直接依赖 | MIT |
 | `highlight.js` | 11.12.0 | 直接依赖 | BSD-3-Clause |
