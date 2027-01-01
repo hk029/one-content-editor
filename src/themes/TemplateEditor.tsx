@@ -33,14 +33,14 @@ const starter: ArticleDesign = {
   tableStyle: 'lines',
   code: 'paper',
 }
-const example = `<h1>退潮以后，沿着堤岸走</h1>
-<p>早晨六点，渔船还在港里。我们沿着海堤往东走，走了十分钟，鞋里就进了沙。</p>
-<h2>灯塔下的旧书店</h2>
-<p>店主把书摊挪到了门口。<strong>一本旧地图</strong>摊在长椅上，角落里有人用铅笔写着「<mark>等潮水退了再走</mark>」。</p>
-<blockquote><p>沿着石阶往下走，会看见一条平时藏在水下的路。</p></blockquote>
-<h3>散步记录</h3>
-<table><thead><tr><th>地点</th><th>停留</th></tr></thead><tbody><tr><td>旧书店</td><td>25 分钟</td></tr><tr><td>灯塔</td><td>10 分钟</td></tr></tbody></table>
-<pre><code>const distance = 3.6</code></pre>`
+const example = `<h1>雪夜的两个「更」</h1>
+<p>张岱的《湖心亭看雪》里，同一个字，读音却变了。</p>
+<h2>入夜时分</h2>
+<blockquote><p>是日，更定矣。</p></blockquote>
+<p>这里读 <strong>gēng</strong>，说的是初更。到了亭上，人家问「湖中焉得更有此人」，这个「更」读 <strong>gèng</strong>，意思是<mark>还、又</mark>。</p>
+<h3>读音校对</h3>
+<table><thead><tr><th>原文</th><th>读音</th></tr></thead><tbody><tr><td>更定</td><td>gēng</td></tr><tr><td>更有</td><td>gèng</td></tr></tbody></table>
+<pre><code>const readings = ['gēng', 'gèng']</code></pre>`
 const cssExample = 'h2 { color: var(--article-primary); }\nblockquote { border-radius: 10px; }'
 
 // The editor never calls the article change handler. Only an explicit save

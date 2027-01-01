@@ -50,6 +50,32 @@ describe('Writing and Markdown round trips', () => {
     expect(sourceText({ ...d, markdown: view.state.doc.toString() })).toBe(raw)
     expect(view.state.doc.toString()).toBe(d.markdown)
   })
+  it('keeps reference links, abbreviations and hard breaks editable without showing delimiters', () => {
+    const raw = [
+      '开头', '', '参照[原文][Book]和[book][]。PNG 插图。\\', '下一行 <https://example.org/>',
+      '', '[book]: https://example.org/book', '', '*[PNG]: Portable Network Graphics', '',
+      '[不匹配][missing] 和 `PNG`', '', '```markdown', '[missing]: https://example.org/not-a-definition', '```',
+    ].join('\n')
+    const v = page(raw)
+    const links = [...v.dom.querySelectorAll('.md-link')].map((el) => [el.textContent, el.getAttribute('title')])
+    expect(links).toEqual([
+      ['原文', 'https://example.org/book'],
+      ['book', 'https://example.org/book'],
+      ['https://example.org/', 'https://example.org/'],
+    ])
+    expect(v.dom.querySelectorAll('.md-abbr')).toHaveLength(1)
+    expect(v.dom.querySelector('.md-abbr')?.getAttribute('title')).toBe('Portable Network Graphics')
+    expect(v.dom.textContent).toContain('[不匹配][missing]')
+    expect(v.dom.textContent).not.toMatch(/\\|\[Book\]|\*\[PNG\]/)
+    for (const text of ['[原文][Book]', '[book]:', '*[PNG]:', '\\']) {
+      v.dispatch({ selection: { anchor: raw.indexOf(text) + 1 } })
+      expect(v.dom.textContent).toContain(text)
+    }
+    v.dispatch({ effects: updateLive.of({ ...config, source: true }) })
+    expect(v.state.doc.toString()).toBe(raw)
+    expect(v.dom.textContent).toContain('[原文][Book]')
+  })
+
   it('supports undoable formatting on Chinese selections', () => {
     const v = page('选中加粗。')
     v.dispatch({ selection: { anchor: 2, head: 4 } })

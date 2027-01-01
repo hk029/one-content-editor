@@ -12,6 +12,7 @@ const members = [
   'references/files.md',
   'references/themes.md',
   'scripts/one-content-editor.mjs',
+  'scripts/setup.mjs',
 ]
 export const skillFiles = [
   ...members.map((p) => [p, 'skills/' + skillName + '/' + p]),

@@ -196,7 +196,8 @@ export function renderMarkdown(
     .use(mark)
     .use(sub)
     .use(sup)
-    .use(taskLists, { enabled: true, label: true, labelAfter: true })
+    // The labelAfter option rebuilds the label from raw source, losing inline markup.
+    .use(taskLists, { enabled: true, label: true })
     .use(texmath, { engine: katex, delimiters: 'dollars', katexOptions: { throwOnError: false } })
 
   // Markdown-it omits escaped punctuation tokens when it renders image alt text.

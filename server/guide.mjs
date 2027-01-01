@@ -26,11 +26,18 @@ const pages = [
 ]
 const media = [
   'docs/images/editor.jpg',
+  'docs/images/wechat.jpg',
+  'docs/images/code.jpg',
+  'docs/images/blocks.jpg',
+  'docs/images/cover.jpg',
+  'docs/images/crop.jpg',
+  'docs/images/image-storage.jpg',
   'docs/images/files.jpg',
   'docs/images/compare.jpg',
   'docs/images/cards.jpg',
   'docs/images/banner.svg',
   'docs/images/map.svg',
+  'docs/images/snow.svg',
   'docs/examples/coastal.css',
   'docs/examples/extension.ts',
   'licenses/third-party.txt',
@@ -44,6 +51,19 @@ const route = (file) =>
       : 'guide/' + file.replace(/\.md$/, '.html')
 const files = new Map([...pages, ...media].map((file) => [route(file), file]))
 const md = new MarkdownIt({ html: false })
+// Expose the same plain heading links in the bundled guide and on GitHub.
+md.renderer.rules.heading_open = (tokens, idx, options, env, renderer) => {
+  const label = tokens[idx + 1]?.content || ''
+  const slug = label.toLowerCase().trim().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-')
+  if (slug) {
+    const ids = (env.headingIds ??= new Set())
+    let id = slug
+    for (let i = 1; ids.has(id); i++) id = slug + '-' + i
+    ids.add(id)
+    tokens[idx].attrSet('id', id)
+  }
+  return renderer.renderToken(tokens, idx, options)
+}
 function render(file, markdown, css, share) {
   const body = md
     .render(markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''))

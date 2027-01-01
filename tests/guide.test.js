@@ -20,6 +20,8 @@ it('ships usable internal guide links and the reviewed standalone Skill on stati
   expect(assets.has('guide/source.zip')).toBe(false)
   for (const [key, html] of assets) {
     if (!key.endsWith('.html')) continue
+    for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g))
+      expect(html, key + ' → ' + anchor).toContain('id="' + decodeURIComponent(anchor) + '"')
     for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       const path = href.slice(1).split('#')[0]
       if (!path) continue
@@ -34,5 +36,6 @@ it('ships usable internal guide links and the reviewed standalone Skill on stati
     expect(Buffer.from(skill[skillName + '/' + name]).equals(await readFile(disk)), name).toBe(true)
   }
   expect(skill[skillName + '/scripts/one-content-editor.mjs']).toBeDefined()
+  expect(skill[skillName + '/scripts/setup.mjs']).toBeDefined()
   expect(skill[skillName + '/LICENSE']).toBeDefined()
 })

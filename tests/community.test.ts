@@ -71,3 +71,33 @@ describe('portable documents', () => {
     )
   })
 })
+
+describe('published examples', () => {
+  it.each([
+    ['welcome', 'snow.png'],
+    ['markdown', 'map.png'],
+  ])('renders the full %s proof from the shipped file', (name, image) => {
+    const { body, title } = readFrontmatter(readFileSync('public/examples/' + name + '.md', 'utf8'))
+    expect(title).toBeTruthy()
+    expect(pictures(body).map((p) => p.src)).toEqual([image])
+    const html = renderMarkdown(body, false, { [image]: 'blob:illustration' })
+    const page = document.createElement('div')
+    page.innerHTML = html
+    const selectors = [
+      'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'br', 'strong', 'em', 's', 'ins', 'mark',
+      'sub', 'sup', 'abbr', 'a[href^="https:"]', 'blockquote blockquote', '.markdown-callout',
+      'ol', 'ul', 'li ul', '.task-list-item', 'dl dd', 'table tbody', 'figure figcaption',
+      'p code', 'pre .hljs-section', '.hljs-deletion', '.hljs-addition', '.hljs-keyword',
+      '.footnotes', '.katex', '.katex-display',
+    ]
+    expect(selectors.filter((selector) => !page.querySelector(selector))).toEqual([])
+    expect(page.querySelectorAll('img')).toHaveLength(1)
+    expect(page.querySelector('img')?.getAttribute('src')).toBe('blob:illustration')
+    expect(page.querySelector('.katex-error')).toBeNull()
+    page.innerHTML = createWechatArticle(html, { design: reading }).html
+    expect(page.querySelectorAll('img')).toHaveLength(1)
+    for (const selector of ['table', 'pre', 'blockquote', '.layout-wechat-emphasis']) {
+      expect(page.querySelector(selector)?.getAttribute('style'), selector).toBeTruthy()
+    }
+  })
+})

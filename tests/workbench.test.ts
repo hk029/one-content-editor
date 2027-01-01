@@ -46,14 +46,14 @@ it('prefers explicit IDs, pins an opened draft before editing and resumes withou
   const page = { hidden: false }
   vi.stubGlobal('document', page)
   const load = vi.fn(async (path: string) => {
-    if (path === '/examples/welcome.md') return new Response('# 欢迎使用\n\n![测试](map.png)')
-    if (path === '/examples/map.png') return new Response(new Blob(['sample'], { type: 'image/png' }))
+    if (path === '/examples/welcome.md') return new Response('# 欢迎使用\n\n![测试](snow.png)')
+    if (path === '/examples/snow.png') return new Response(new Blob(['sample'], { type: 'image/png' }))
     throw Error('unexpected resource')
   })
   vi.stubGlobal('fetch', load)
   const original = await firstDocument()
   expect(original.markdown).toContain('# 欢迎使用')
-  expect(await original.assets['map.png'].text()).toBe('sample')
+  expect(await original.assets['snow.png'].text()).toBe('sample')
   expect(load).toHaveBeenCalledTimes(2)
   expect(location.href).toContain('?doc=' + original.id)
   const other = makeDraft('第二篇')

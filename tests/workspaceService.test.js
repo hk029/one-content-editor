@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { workspaceMiddleware } from '../server/workspace.mjs'
-import { defaultDirectory } from '../server/localPaths.mjs'
+import { defaultDirectory, localPlugins } from '../server/localPaths.mjs'
 import { parseStyle } from '@/workspace/sync'
 import { reading } from '@/themes/typography'
 
@@ -243,6 +243,17 @@ it('generates an importable theme and patches just one token with no unrelated f
   await expect(ai('color', path, 'quote', 'invalid')).rejects.toThrow('色值')
   await expect(ai('theme', path)).rejects.toThrow('已存在')
   const demo = JSON.parse(await ai('demo'))
-  expect((await ok('read', { path: demo.md.path })).content).toContain('桥下有什么')
+  expect((await ok('read', { path: demo.md.path })).content).toContain('雪夜的两个「更」')
   expect(new URL(demo.css.open).searchParams.get('file')).toBe(demo.css.path)
 }, 20000)
+
+it('loads an optional local entry only when no explicit plugin setting was given', async () => {
+  const project = join(temp, 'sample editor')
+  expect(localPlugins(project)).toBe('')
+  const entry = join(project, '.private', 'plugins.ts')
+  await mkdir(join(project, '.private'), { recursive: true })
+  await writeFile(entry, 'export default []')
+  expect(await readFile(localPlugins(project), 'utf8')).toBe('export default []')
+  expect(localPlugins(project, '')).toBe('')
+  expect(localPlugins(project, 'explicit.ts')).toBe('explicit.ts')
+})

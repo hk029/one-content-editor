@@ -10,6 +10,16 @@ import {
 } from '@/markdown/markdown'
 
 describe('Markdown rendering and block preparation', () => {
+  it('preserves formatted labels inside task lists without repeating the raw Markdown', () => {
+    const el = document.createElement('div')
+    el.innerHTML = renderMarkdown('- [x] **复核**[出处](https://example.org/)和 `alt`', false)
+    const item = el.querySelector('.task-list-item')!
+    expect(item.querySelector('input[checked]')).toBeTruthy()
+    expect(item.querySelector('a')?.textContent).toBe('出处')
+    expect(item.querySelector('strong')?.textContent).toBe('复核')
+    expect(item.textContent?.trim()).toBe('复核出处和 alt')
+  })
+
   it('renders tables, task lists and math', () => {
     const html = renderMarkdown('- [x] done\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n$Y = D/P$', false)
     expect(html).toContain('task-list-item')

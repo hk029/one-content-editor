@@ -73,7 +73,38 @@ npm run dev -- --port 4186
 
 ## 同一套核心，多套发行配置
 
-把额外主题放到独立的本地目录，例如与项目并列的 `my-onecontent-themes/index.ts`。参考示例，把 `WORKBENCH_PLUGINS` 指向这个入口，再运行 `npm run build`。扩展版写入 `dist-extended/`，可用 `npm run preview -- --outDir dist-extended` 预览。
+编辑器、文件服务和 [Agent Skill](../skills/one-content-editor-skill/SKILL.md) 放在同一个仓库。每次改编辑、复制、分页或导出逻辑时，只维护这一处。个人配色和临时排版可以存在浏览器模板库中，也可以导出 CSS。需要固定分发的一组主题适合放在独立插件目录，有版本管理需求再为它建一个私有仓库。
+
+```text
+projects/
+  one-content-editor/           编辑器和 Skill，共享代码
+  my-onecontent-themes/         本机额外的主题，不参与社区版打包
+    index.ts                    入口可参考 docs/examples/extension.ts
+```
+
+从项目根目录运行下面的命令，入口文件沿用[示例插件](examples/extension.ts)的导出约定。
+
+```sh
+WORKBENCH_PLUGINS=../my-onecontent-themes/index.ts npm run local
+```
+
+保留 `...community` 可以在六套社区预设上追加你的主题。插件在启动时加载。已有工作台先确认保存状态，再用原地址重启。插件只添加主题选项，旧项目的草稿、个人模板和图床账户需单独迁移。
+
+### 在这台电脑上默认加载
+
+如果每次都想用同一个插件，在主仓根目录将 `.private/plugins.ts` 链接到自己审核过的入口。下面的命令适用于 macOS 和 Linux，已有同名文件时先检查它的去向。
+
+```sh
+mkdir -p .private
+ln -s ../../my-onecontent-themes/index.ts .private/plugins.ts
+npm run local
+```
+
+`npm run local` 优先使用显式的 `WORKBENCH_PLUGINS`，未设置时才读取这个本机入口。Skill 启动也遵循这个顺序。想临时只看社区主题，可以在另一端口运行 `WORKBENCH_PLUGINS='' WORKBENCH_PORT=4186 npm run local`。不同端口的浏览器草稿相互独立。
+
+`.private/` 由 Git 和源码归档忽略。`npm run dev` 和 `npm run build` 不读取这个本机入口。
+
+把 `WORKBENCH_PLUGINS` 指向同一个入口，再运行 `npm run build`。扩展版写入 `dist-extended/`，可用 `npm run preview -- --outDir dist-extended` 预览。
 
 编辑器逻辑、导出规则和草稿修复集中在公共核心。额外入口只引用接口和组件，避免复制整个编辑器。构建路径隔离只解决工程组织问题。发布组合程序前仍需检查许可证、素材权利和对应源码义务。
 

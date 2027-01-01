@@ -1,5 +1,5 @@
 interface:
   display_name: "OneContent Editor"
-  short_description: "把 Markdown 放入工作台，生成主题或只调整一处样式，联动本地文件"
-  default_prompt: "用 $one-content-editor-skill 把这篇 Markdown 放进工作台，保留原文，新建一套米白底、松绿小标题的主题。给我可打开的文稿和主题链接。"
+  short_description: "初始化内容编辑器，关联文稿，生成或微调主题，排版公众号和小红书多图"
+  default_prompt: "用 $one-content-editor-skill 初始化并打开 OneContent Editor，复用已有项目或下载构建官方仓库，拿示例稿试一套米白底、松绿小标题的主题。"
   brand_color: "#146648"

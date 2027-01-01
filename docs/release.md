@@ -18,7 +18,7 @@ npm run package:source
 | --- | --- |
 | `dist/` | 默认社区版静态页面、示例、插图、内置文档、Skill 下载包和依赖许可。 |
 | `artifacts/one-content-editor-<version>.zip` | 独立源代码目录，含锁文件、测试、文档、示例与 Skill。 |
-| `artifacts/one-content-editor-skill-<version>.zip` | 单独分发的 Agent Skill、Node 命令行客户端和许可证，运行时仍需要工作台。 |
+| `artifacts/one-content-editor-skill-<version>.zip` | 独立 Agent Skill、初始化脚本、Node 命令行客户端和许可证。首次使用可获取并构建工作台。 |
 | `artifacts/SHA256SUMS` | 以上两个 ZIP 的校验值。 |
 | `dist-extended/` | 仅在指定额外插件入口构建时生成。 |
 

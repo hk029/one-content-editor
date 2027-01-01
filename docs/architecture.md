@@ -21,7 +21,7 @@ Markdown + 正文配图 + 当前文章的版式快照
 | 应用装配与打开方式 | `src/main.tsx`、`src/app/App.tsx`、`src/documents/Notebook.tsx` |
 | 文稿 ID、版本与持久化 | `src/documents/documents.ts`、`tests/storage.test.ts` |
 | 本机文件代理与联动 | `server/workspace.mjs`、`server/localPaths.mjs`、`server/loopback.mjs`、`src/workspace/`、`tests/workspaceService.test.js`、`tests/workspaceSync.test.tsx` |
-| Agent 与启动命令 | `skills/one-content-editor-skill/scripts/one-content-editor.mjs`、`scripts/local.mjs`、[命令说明](../skills/one-content-editor-skill/references/files.md) |
+| Agent 与启动命令 | `skills/one-content-editor-skill/scripts/setup.mjs`、`skills/one-content-editor-skill/scripts/one-content-editor.mjs`、`scripts/local.mjs`、[命令说明](../skills/one-content-editor-skill/references/files.md) |
 | 行内格式、快捷键、组件定位 | `src/editor/Writer.tsx`、`commands.ts`、`inline.ts`、`blocks.ts`、`live.ts` |
 | 解析、语法高亮和分页 | `src/markdown/markdown.ts`、`code.ts`、`frontmatter.ts` |
 | 文章主题、颜色与 CSS | `src/themes/typography.ts`、`palette.ts`、`articleCss.ts`、`articleCssFile.ts` |

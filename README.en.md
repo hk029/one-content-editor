@@ -2,17 +2,111 @@
 
 # OneContent Editor
 
-**One Content, Many Formats.** Write in Markdown, copy a styled article into WeChat Official Accounts, or export the same draft as a set of Xiaohongshu cards. Work locally with six built-in themes, a cover designer and live previews. The interface and examples are in Simplified Chinese.
+**Write in Markdown. Copy a formatted WeChat article in one click. Export the same draft as a set of Xiaohongshu cards.**
 
-**Bring your own AI agent.** The bundled [Agent Skill](skills/one-content-editor-skill/SKILL.md) lets an agent add a draft, design a custom theme or adjust just one quote color. Changes to linked Markdown and CSS files appear in the editor. The editor itself requires no model or API key.
+Edit the text, images and styles in one draft. The article and paginated cards update as you type, and the cover can follow your title. OneContent Editor runs locally and includes an illustrated essay with a Markdown proof sheet. The interface and sample articles are in Simplified Chinese.
 
-[中文](README.md) · [User guide](docs/guide.md) · [Local files and AI](docs/ai.md) · [Theme development](docs/plugins.md) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/hk029/one-content-editor)
+[Quick start](#quick-start) · [Agent setup and examples](docs/ai.md) · [User guide](docs/guide.md) · [Themes and plugins](docs/plugins.md) · [中文](README.md)
 
-![OneContent Editor with an illustrated cover and article styles panel](docs/images/editor.jpg)
+## 01　Copy the entire formatted article into WeChat
 
-## Start locally
+Click **复制到公众号** in the top right of the writing area, then paste into the body field of WeChat Official Accounts with `⌘ V` or `Ctrl V`. You can copy the whole article without selecting it first or formatting each paragraph again.
 
-Use Node.js 22.12 or later. If you have already unpacked the [source ZIP](https://github.com/hk029/one-content-editor/archive/refs/heads/main.zip), open its folder and start with `npm ci`.
+The [sample essay](public/examples/welcome.md) explores a snowy evening on West Lake through the eyes of the writer Zhang Dai. Look for the pale background behind the quotation, the red emphasis, the illustration and its caption on both sides.
+
+![The editor on the left and a local rendering of its unmodified clipboard HTML on the right](docs/images/wechat.jpg)
+
+The right pane shows a local preview of the clipboard HTML. Enter the publication title and upload the cover separately. Check the WeChat preview for platform changes to images, code and formulas.
+
+## 02　Edit directly on the page
+
+Click a paragraph to edit it. Type `##` and a space for a subheading. Select a phrase and press `⌘ B` or `Ctrl B` to make it bold. Move to the next paragraph and the completed one displays in your chosen style. The editor and the WeChat clipboard share the same formatting rules.
+
+- Navigate by outline, find and replace across the article, or switch to Markdown source with `⌘ /` or `Ctrl /`.
+- Write tables, footnotes, formulas, nested lists and syntax-highlighted code. Markdown inside fences stays literal and diff lines show additions and removals.
+- Each document gets an ID. Reopen the last draft automatically or find another one by title or ID.
+
+Choose **文稿菜单 → 打开示例文稿** to open a fresh copy of the essay, including a proof sheet with headings, a table, a formula and a diff. Choose **Markdown 排版测试** for the [syntax reference](public/examples/markdown.md), with markup and rendered examples side by side.
+
+![Literal Markdown in a code fence with highlighted additions and deletions in a diff](docs/images/code.jpg)
+
+## 03　Compare six themes with your own words
+
+Open **文章样式 → 对比 6 套**. Every tile previews the same excerpt. Click a preview to apply it or a swatch to copy its color.
+
+![Six article themes compared with the same headings, paragraphs and quotes](docs/images/compare.jpg)
+
+| Start with | Suited to |
+| --- | --- |
+| 阅读手记 · 墨色随笔 | Reading notes and essays, with serif headings, centered quotes or red accents |
+| 简白纪事 · 技术笔记 | Product news and tutorials, with compact paragraphs or blue headings and dark code blocks |
+| 绿金专栏 | A recurring column with numbered sections and fine table rules |
+| 晴橘手账 | Travel journals and everyday notes with orange labels and warm quotes |
+
+Each theme lets you change the typeface, body size, line height, letter spacing, paragraph spacing and the sizes of three heading levels. Change or reset any of seven colors independently, from the main accent and headings to text, emphasis, quotes, highlights and paper.
+
+![Live article preview alongside its palette, CSS controls and typography settings](docs/images/editor.jpg)
+
+The first change to a built-in theme creates a personal template. Rename it to reuse it later. Personal templates save changes in place, so use **复制** to keep a second version. You can also [ask an agent to design a theme](docs/ai.md) or [edit CSS directly](docs/examples/coastal.css).
+
+## 04　Mix headings, quotes, highlights and code styles
+
+Open **文章样式 → 组件**, then click the part of the article you want to style. The panel shows choices for that type of content. In the example below, the serif type and red accents stay in place while the quotation gets a soft background.
+
+![A selected quotation with style choices in the sidebar](docs/images/blocks.jpg)
+
+There are **90 choices across 11 component types**, counting each heading level separately.
+
+| Component | Choices | Example |
+| --- | --- | --- |
+| H1, H2 and H3 | 13, 20 and 13 | Centered serif title, numbered sections and small left-accent headings |
+| Paragraphs and quotes | 4 and 14 | First-line indents with a centered pull quote or a shaded note |
+| Bold text and highlights | 4 and 5 | Reversed bold text with rounded labels |
+| Inline code and code blocks | 5 each | Light inline code with navy, graphite or warm paper blocks |
+| Images and tables | 4 and 3 | Photo frames with three-rule or striped tables |
+
+A choice sets the template default for that component. To keep the opening quote centered, select it and click **固定此处** first, then change another quote to use a shaded background.
+
+## 05　Turn one draft into a Xiaohongshu carousel
+
+Click **小红书多图** to keep the draft on the left and see paginated cards on the right. Edit a sentence or insert an image and watch the pages reflow. Switch back to writing to copy the same article into WeChat.
+
+![The illustrated essay with a live preview of page two and card settings](docs/images/cards.jpg)
+
+1. Choose 青屿, 暖纸 or 深海. Optionally include a cover and page numbers.
+2. Pick **3∶4** (1080 × 1440), **4∶5** (1080 × 1350), **1∶1** (1080 × 1080) or a custom size. Adjust the font, text size, line spacing and margins.
+3. Download one PNG or use **导出全部图片** to get a ZIP of numbered PNG files.
+
+## 06　Generate a WeChat cover or crop your own artwork
+
+The cover reads your article title, subtitle and author. Click **编辑封面** to compare five layouts. You can give the cover a separate title or insert a line break without changing the article title.
+
+![Five cover templates with editable text and illustration controls](docs/images/cover.jpg)
+
+Choose **替换模板图** to keep the layout and change the illustration. Choose **换整张封面** below the cover to upload a finished design or photo. Drag to frame it, zoom and export a PNG.
+
+![Cropping the West Lake illustration to the WeChat banner ratio](docs/images/crop.jpg)
+
+The crop tool supports **2.35∶1** for WeChat, plus 1∶1, 16∶9, 4∶3, 3∶4, 4∶5 and 9∶16.
+
+## 07　Save pasted images locally or use your own image host
+
+Paste a screenshot or drop in a file. Select an image to replace it, edit its caption or remove it. Drag a corner to scale proportionally or an edge to resize one dimension.
+
+| Workflow | Where new images go |
+| --- | --- |
+| Browser drafts | Local browser storage by default |
+| Linked Markdown in Obsidian or Typora | Relative image files saved alongside the article on disk |
+| 本机目录 | A folder you choose or the local image library |
+| 上传图床 | PicGo, Qiniu Kodo, Lsky Pro or a custom HTTP endpoint |
+
+![Choosing between browser storage, a local folder and an image host](docs/images/image-storage.jpg)
+
+Open **图片保存与图床** in the bottom bar to set the destination. Automatic upload applies to newly inserted or replaced images. Existing images stay where they are. [Image settings and backups](docs/guide.md)
+
+## Quick start
+
+Install [Node.js](https://nodejs.org/) 22.12 or later. On first launch, [the local editor](http://127.0.0.1:4176/) opens with an [illustrated essay and Markdown proof sheet](public/examples/welcome.md).
 
 ```sh
 git clone https://github.com/hk029/one-content-editor.git
@@ -21,62 +115,32 @@ npm ci
 npm run local
 ```
 
-Open [127.0.0.1:4176](http://127.0.0.1:4176/). No account or upload service is required. A short [illustrated story](public/examples/welcome.md) opens on the first visit. The document menu also includes a [Markdown test draft](public/examples/markdown.md) with tables, math, fenced Markdown, TypeScript, diff and a local image.
+If you downloaded the [source ZIP](https://github.com/hk029/one-content-editor/archive/refs/heads/main.zip), open the extracted directory containing `package.json` and start with `npm ci`. Next time just run `npm run local`. Use `npm run local -- "/path/to/articles"` for an existing writing folder.
 
-| UI label | What it does |
-| --- | --- |
-| 本地文件 | Link a local article, follow changes to a CSS file or save your current article or theme to a new file. |
-| 文档列表 · 新建文档 | Find a draft by ID or title, or create a new one. |
-| 文章样式 · 对比 6 套 | Compare six article themes with the same excerpt. Select a preview to apply it, or a swatch to copy its HEX value. |
-| 组件 | Select a heading, quote, image or inline mark in the document and change the default appearance of that component. |
-| 编辑封面 · 换整张封面 | Change the cover template or replace the entire design with a cropped photo. |
-| 复制到公众号 | Copy styled HTML. Export the cover separately. Review the pasted result because destination editors may rewrite CSS and images. |
-| 小红书多图 · 导出全部图片 | Check page breaks, choose the image size and download numbered PNGs in a ZIP. |
+## Install the Skill and let your agent get started
 
-![All six themes compared with real article text and seven palette roles](docs/images/compare.jpg)
-
-Built-in designs are read-only. The first style change creates a personal template. Further edits to that template are saved in place. Use **复制** to branch before editing. CSS files contain article styles. Cover artwork and draft content stay separate.
-
-## Edit with an agent
-
-`npm run local -- "/path/to/articles"` starts the editor and file service on loopback. New installations use `~/Documents/OneContent Editor` by default. The folder is created on the first write. If only the previous default folder exists, the editor keeps using it. Use a dedicated folder on a trusted computer.
-
-Keep it running and start a second terminal in the repository.
+You can start with only Git, Node.js and a local agent. Install the Skill with the [Skills CLI](https://github.com/vercel-labs/skills) and select your agent.
 
 ```sh
-npm run ai -- demo
-npm run ai -- theme "themes/coast.css" --primary "#146648" --paper "#fffaf2"
-npm run ai -- color "themes/coast.css" quote "#80532a"
+npx skills add hk029/one-content-editor --skill one-content-editor-skill -g
 ```
 
-Each new file comes with an `open` link. For the demo, open the Markdown link first and choose **打开并关联**. Then open the CSS link and choose **关联样式**. The link selects a file for review. It never grants access on its own.
+Try this in an agent that can run commands on your computer.
 
-![Linked Markdown and CSS files in the local file manager](docs/images/files.jpg)
+> Use $one-content-editor-skill to set up and open OneContent Editor. Reuse my existing copy if available. Otherwise clone the project, install dependencies and build it. Open the example and return the local link.
 
-- **打开 Markdown** imports a copy. Linked Markdown reads and writes the original. New relative images are saved with the linked document.
-- Existing CSS follows edits on disk. Use **另存主题** to save a new two-way CSS file. When both sides change, **保留两份** saves a detached browser copy before loading the disk version.
-- Download the Skill from **文稿菜单 → AI 与本地文件**. It includes a standalone Node client. See the [command guide](skills/one-content-editor-skill/references/files.md). Your agent's privacy settings apply to data it receives.
-- A static deployment has no file proxy. To disable it during development set `WORKBENCH_FILES=off`.
+Then ask for a cream background, green subheadings and terracotta emphasis. Once the CSS file is linked, ask the agent to darken only the quote color. The preview follows changes to the file.
 
-## Data and backups
+![A Markdown draft linked for two-way editing and an existing CSS file followed for live updates](docs/images/files.jpg)
 
-The browser keeps drafts and media in IndexedDB, scoped to the browser profile and origin. Returning to the same address resumes the last document. An ID in the URL does not grant access to a draft stored elsewhere. Download **文稿和配图** before changing browsers. Save the cover and article CSS separately.
+The editor requires no model key. Your chosen agent handles AI requests. [Setup, sample prompts and file sync](docs/ai.md) · [Skill commands](skills/one-content-editor-skill/references/files.md)
 
-Local images stay in the draft by default. An optional local directory, PicGo, Qiniu Kodo, Lsky Pro or a custom endpoint can receive new images after configuration. Remote images in an article may contact their host when rendered. Never expose the development or preview server publicly.
+## Backups and development
 
-![The cards view includes the editor, pagination preview and settings](docs/images/cards.jpg)
-
-## Development
-
-- `npm test` runs the test suite. `npm run verify` also checks types, builds the web app and verifies the source manifest and license inventory.
-- `npm run package:source` writes verified source and [Agent Skill](skills/one-content-editor-skill/SKILL.md) archives and their SHA-256 checksums to `artifacts/`.
-- `npm run build:share` builds the community version with a matching downloadable source archive. It does not publish anything.
-- `npm run preview` serves the last regular build at [127.0.0.1:42868](http://127.0.0.1:42868/). This port has its own browser storage.
-
-Follow the [architecture guide](docs/architecture.md) to locate modules. The [example extension](docs/examples/extension.ts) can be selected via `WORKBENCH_PLUGINS` at build time. Only use code you trust. It runs with the same permissions as the application.
+- **Drafts** are stored per browser and origin. Download **文稿和配图** before switching browsers or ports, or clearing site data. Save cover images and theme CSS separately. [Security](SECURITY.md)
+- **Theme packs** can live in a separate local folder or repository. The same editor and Skill work with community themes and [external plugins](docs/plugins.md).
+- **Development** uses `npm run verify` for tests, types, build and packaging checks. `npm run package:source` creates source and Skill archives with checksums. `npm run build:share` builds a static site with matching source downloads. [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Release checklist](docs/release.md) · [Changes](CHANGELOG.md)
 
 ## License
 
-[GNU AGPL-3.0-only](LICENSE) permits commercial use and carries source obligations when conveying the program and, for modified versions, when users interact with it remotely. See the license for the exact terms. Your independently authored content remains yours.
-
-[Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Artwork and examples](docs/assets.md) · [Release checklist](docs/release.md)
+[GNU AGPL-3.0-only](LICENSE) permits commercial use and carries source obligations when conveying the program or offering a modified version over a network. Your independently authored content remains yours. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Artwork and examples](docs/assets.md)

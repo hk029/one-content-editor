@@ -13,10 +13,10 @@
 | 关联本机文件 | 从「本地文件」打开并关联 Markdown，或把正在编辑的文稿另存到工作目录。文件夹按钮显示写回状态，原文件也会随之更新。详见[本机文件说明](ai.md)。 |
 | 试排文件副本 | 从「文稿菜单 → 打开 Markdown」选择文件。有配图时建议把文稿和相对路径图片放在同一目录，选「打开文章文件夹」。 |
 | 保留两个版本 | 点「文稿菜单 → 另存为新文稿」，确认进入新 ID，再编辑。若要保留原模板，也请先复制模板。 |
-| 测试格式 | 「打开示例文稿」和「Markdown 排版测试」各自建立新副本。测试稿含代码、diff、图片、公式与表格。 |
+| 测试格式 | 「打开示例文稿」和「Markdown 排版测试」各自建立新副本。前者用《湖心亭看雪》做短文和排版校样，后者提供常用写法与渲染对照。 |
 | 备份正文 | 「下载 Markdown」保存源文。「下载文稿和配图」将正文与已关联的本地正文图片一起打包。换设备后解压，再打开文章文件夹。 |
 
-地址栏指定的文稿优先。没有指定 ID 时先恢复当前浏览器上次编辑的文稿，再尝试最近一篇。首次打开且没有草稿时才加载欢迎示例。`?example=welcome` 和 `?example=markdown` 可以直接创建示例副本。
+地址栏指定的文稿优先。没有指定 ID 时先恢复当前浏览器上次编辑的文稿，再尝试最近一篇。首次打开且没有草稿时才加载欢迎示例。`?example=welcome` 和 `?example=markdown` 可以直接创建示例副本。已有旧示例时保留原样，从文稿菜单重新打开即可看到新版。
 
 同一篇文章在另一个窗口保存后，旧窗口可能提示版本冲突。先把当前内容另存为新文稿，确认两个版本都在，再决定合并哪些段落。保存失败时，先下载文稿，再检查浏览器存储空间和站点权限。
 
@@ -26,13 +26,13 @@
 
 ```yaml
 ---
-title: 我给散步画了一张地图
+title: 张岱在船上，怎么看见了自己？
 coverTitle: |-
-  我给散步
-  画了一张地图
-subtitle: 从面包店到灯塔，走了四十七分钟
-author: 海岸手记
-layout_preset: coast
+  张岱在船上
+  怎么看见了自己？
+subtitle: 重读《湖心亭看雪》
+author: 读书札记
+layout_preset: paper
 ---
 ```
 
@@ -93,10 +93,12 @@ macOS 使用 Command，Windows 和 Linux 使用 Ctrl。中文输入法候选框�
 
 ## 让 Agent 使用工作台
 
-可以让 Agent 直接读取 [SKILL.md](../skills/one-content-editor-skill/SKILL.md)。如需安装，把 `skills/one-content-editor-skill` 整个文件夹放到支持 Agent Skills 的工具的技能目录中。Codex 使用 `$CODEX_HOME/skills`，未设置时通常是 `~/.codex/skills`。保留子目录和文件名，已有同名安装时先比较版本。
+在终端运行下面的命令，按提示选择使用的 Agent。已有工作台可以直接使用。第一次使用时，Agent 可以通过 Skill 下载官方源码、安装依赖、构建并启动。
 
-Skill 提供本机命令。`npm run ai -- demo` 会新建独立示例，`npm run ai -- --help` 列出所有命令。按[实操示例](ai.md)试着让 Agent 放入文稿、生成主题或单独改一处样式。
+```sh
+npx skills add hk029/one-content-editor --skill one-content-editor-skill -g
+```
 
 > 用 $one-content-editor-skill 打开示例，复制一份个人模板，把引用改成浅底，导出 3∶4 多图。保留原文和原模板。
 
-Skill 本身不含工作台程序。单独拿到 Skill 压缩包时，仍需已启动的工作台或可安装的源码目录。
+[从安装到第一次调色](ai.md) · [查看 Skill](../skills/one-content-editor-skill/SKILL.md)

@@ -23,11 +23,18 @@ docs/examples/coastal.css
 docs/examples/extension.ts
 docs/guide.md
 docs/images/banner.svg
+docs/images/blocks.jpg
 docs/images/cards.jpg
+docs/images/code.jpg
 docs/images/compare.jpg
+docs/images/cover.jpg
+docs/images/crop.jpg
 docs/images/editor.jpg
 docs/images/files.jpg
+docs/images/image-storage.jpg
 docs/images/map.svg
+docs/images/snow.svg
+docs/images/wechat.jpg
 docs/plugins.md
 docs/release.md
 index.html
@@ -40,6 +47,7 @@ public/art/lighthouse.svg
 public/art/sun.svg
 public/examples/map.png
 public/examples/markdown.md
+public/examples/snow.png
 public/examples/welcome.md
 scripts/archive.mjs
 scripts/check-package.mjs
@@ -60,6 +68,7 @@ skills/one-content-editor-skill/references/export.md
 skills/one-content-editor-skill/references/files.md
 skills/one-content-editor-skill/references/themes.md
 skills/one-content-editor-skill/scripts/one-content-editor.mjs
+skills/one-content-editor-skill/scripts/setup.mjs
 src/app/App.tsx
 src/app/base.css
 src/app/defaults.ts
@@ -147,6 +156,7 @@ tests/imageService.test.js
 tests/inline.test.ts
 tests/markdown.test.ts
 tests/palette.test.ts
+tests/skillSetup.test.js
 tests/storage.test.ts
 tests/typography.test.ts
 tests/useArticleTheme.test.tsx

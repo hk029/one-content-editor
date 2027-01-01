@@ -1378,6 +1378,11 @@ body {
   font-weight: 600;
   line-height: 0;
 }
+.md-abbr {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.16em;
+}
 .md-note {
   font-size: 0.88em;
   color: #6c8176;

@@ -1,17 +1,20 @@
 ---
 name: one-content-editor-skill
-description: 操作 OneContent Editor 社区版（one-content-editor）。在本机启动工作台，按文档 ID 打开草稿，把 Markdown 或原文放入编辑器，关联磁盘文件，按要求生成主题 CSS、只优化一个颜色或组件，查看公众号排版并导出小红书多图。也适用于为源码增加主题插件。
+description: 安装、构建、启动或使用 OneContent Editor 内容排版工作台。可在只装了 Skill 的电脑上获取官方源码，打开本机 Markdown 草稿，关联文章与 CSS，生成或微调主题，加载既有主题插件，复制公众号富文本、制作封面和导出小红书多图。
 ---
 
 # OneContent Editor
 
-根据用户的目标选最小操作范围。只调引用就保留其他颜色、标题、字号和正文。只排版就保留文稿。只生成 CSS 时不需要读整篇文章。
+只问用法或架构时只读检查。处理文章前先区分打开旧稿、试排副本、关联原稿、生成样式和改动文字。只改样式时保留原文。只生成 CSS 时通常无需读取整篇文章。
 
-## 找到正确的工作台
+## 初始化与打开
 
-1. 优先复用用户给出的页面和浏览器。核对当前文稿标题、首段、`?doc=` 和保存状态。没有指定 ID 时在「文档列表」搜索。文档 ID 只在对应浏览器和站点生效。
-2. 如需启动，定位 `package.json` 中 `name` 为 `one-content-editor` 且存在 `src/app/App.tsx` 的目录。进入项目目录，确认 Node.js 版本至少 22.12。首次运行 `npm ci`，再运行 `npm run local`。可用 `npm run local -- "文章目录"` 指向指定工作目录。默认本机端口为 4176。端口被占用时先核对现有服务。换端口会切换浏览器草稿库。
-3. 先运行 `npm run ai -- info` 确认正在使用的工作目录。仅安装了 Skill 时，在 Skill 目录运行 `node scripts/one-content-editor.mjs info`，其余命令同理。单独的 Skill 需要本机工作台服务。外部站点或静态页面没有此服务，使用浏览器导入、调整和导出。
+1. 先找已有页面，保留用户指定的主机、端口、`?doc=` 和浏览器配置。核对标题、首段与保存状态。未保存的稿子不要刷新。多个实例并存时，优先用指定链接和文稿目录，核对加载的主题。不要直接写浏览器存储。
+2. **只有 Skill 也能启动。** 从本文件所在目录运行 `node scripts/setup.mjs`，需要 Git、Node.js 22.12+ 和 npm。桌面 Agent 把进程留在可持续运行的终端中。已有浏览器控制能力时可设 `WORKBENCH_OPEN=off` 避免重复打开。脚本会先检查 `127.0.0.1:4176`，存在可用服务就返回工作目录和链接。
+3. 用户给过项目目录时用 `--dir "项目目录"`，给过文章文件夹时用 `--workspace "文章目录"`，建议传绝对路径。当前项目若有 `.private/plugins.ts`，或用户想加载既有插件，先查[主题与组件](references/themes.md)。不熟悉的目录先检查来源。只需安装和构建用 `--prepare-only`，不启动服务。
+4. 缺少项目时，脚本从 `https://github.com/hk029/one-content-editor.git` 获取 `main`，默认安装在 `~/one-content-editor`。检查 `package.json` 的 `name` 为 `one-content-editor` 和 `src/app/App.tsx` 后，首次执行 `npm ci`、`npm run build`、`npm run local`。已有项目不自动更新或切换分支。HTTPS 超时可在已经配置 GitHub SSH 的环境加 `--ssh`，或用 `--dir` 指向可信的解压源码。保留无关目录和未提交改动。
+5. 在另一个终端从 Skill 目录运行 `node scripts/one-content-editor.mjs info`，核对返回的工作目录。需要换端口时，启动和客户端使用相同的 `WORKBENCH_PORT`。若使用静态网站或关闭了文件服务，只用界面导入、调整和导出。不要为了联通远程 Agent 将开发服务暴露到公网。
+6. 打开实际地址并确认编辑区可用。首次使用可查看默认示例。已有草稿时，只有用户要求示例才从文稿菜单打开示例副本。没有文稿 ID 时在「文档列表」查找。交付时给出本机地址、源码位置（已知时）、工作目录和复开方式。说明已验证的环节，不能把构建通过当作页面已打开。
 
 ## 根据意图选择操作
 

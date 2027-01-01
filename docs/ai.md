@@ -1,22 +1,72 @@
-# 和 AI 共用一篇文章
+# 用 AI 安装 OneContent Editor、导入文稿和定制主题
 
-[项目首页](../README.md) · [安装与操作](guide.md) · [主题变量](plugins.md) · [命令手册](../skills/one-content-editor-skill/references/files.md)
+[项目首页](../README.md) · [操作指南](guide.md) · [主题变量与插件](plugins.md) · [Skill 命令手册](../skills/one-content-editor-skill/references/files.md)
 
-比如，你在 Obsidian 里写了篇散步日记。想先排一版看看，又担心 AI 顺手改了文字。把正文和样式放成两份文件，交给 AI 的第一件事就可以很具体。
+你可以只装一个 Skill，再让本机 Agent 获取编辑器、安装依赖、构建并打开示例。编辑器已经在运行时，Agent 可以直接接着用。只需要写作、排版和导出的话，无需安装 Skill 或提供模型密钥。
 
-> 读一下《散步.md》，给它做一套「海边来信」主题。纸张偏暖，小标题用松绿色，引用像一张短笺。只新建 CSS，别改文章。打开工作台给我看。
+## 第一步，安装 Skill
 
-第一次关联之后，你可以一边写文章，一边让 AI 试颜色。你保存正文，工作台会更新预览。AI 改 CSS，也会反映在同一个页面里。
-
-## 第一次启动
-
-在项目根目录运行 `npm ci`。日常启动只需要一条命令。
+需要 Git、[Node.js](https://nodejs.org/) 22.12 或更高版本，以及能在本机运行命令的 Agent。用 npm 自带的 `npx` 运行 [Skills CLI](https://github.com/vercel-labs/skills)，在提示中选择你的 Agent。
 
 ```sh
-npm run local
+npx skills add hk029/one-content-editor --skill one-content-editor-skill -g
 ```
 
-默认打开 [本机工作台](http://127.0.0.1:4176/)。首次使用时默认目录为 `~/Documents/OneContent Editor`。如果只存在旧版的默认目录，启动时会继续使用它。想用已有文章目录时，启动时直接指定它。建议先选一篇文章所在的子目录，避免把整个个人资料库提供给本机工具。
+`-g` 表示安装到当前用户，换个项目也能调用。只想在当前项目里使用，换成 `-p`。只装给某个工具时，可在命令末尾加 `-a codex` 或 `-a claude-code`。装好后新开会话，让 Agent 重新发现 Skill。
+
+**已经有源码** 可以在仓库根目录执行 `npx skills add . --skill one-content-editor-skill -g`，或者直接请 Agent 读取 [SKILL.md](../skills/one-content-editor-skill/SKILL.md)。
+
+**更喜欢下载 ZIP** 可以打开「文稿菜单 → AI 与本地文件 → 下载 Agent Skill」，把解压出的 `one-content-editor-skill` 整个目录放进工具的技能目录。Codex 可用 `$CODEX_HOME/skills`，默认是 `~/.codex/skills`。请保留脚本与参考文档的层级，避免在同一个 Agent 中同时安装两份。
+
+**经常维护源码** 时，Codex 用户也可以只做一次本机链接。在项目根目录运行以下命令，之后更新仓库就能同步 Skill。仅在尚未安装同名 Skill 时使用，已有安装请沿用原有方式。
+
+```sh
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s "$PWD/skills/one-content-editor-skill" "${CODEX_HOME:-$HOME/.codex}/skills/one-content-editor-skill"
+```
+
+想保留社区的六套主题，再加上自己的一批预设，使用[独立插件目录](plugins.md)。同一个 Skill 会随 `npm run local` 使用你的本机入口，文章、个人模板和图床配置仍按浏览器保存。
+
+## 第二步，把这句话发给 Agent
+
+> 用 $one-content-editor-skill 在我电脑上初始化并打开 OneContent Editor。先找已有的工作台。第一次用就下载官方仓库、安装依赖、构建并启动。打开自带的《张岱在船上，怎么看见了自己？》，把编辑器地址和文稿目录告诉我，不改我自己的稿子。
+
+想用已有文件夹，可以补一句「源码放在我的项目目录，文章只关联『周末专栏』文件夹」。源码目录存程序，文章目录放 Markdown 和图片，两者可以完全分开。
+
+**安装 Skill 本身不会启动程序。** 收到初始化请求后，Agent 从 Skill 中运行 `node scripts/setup.mjs`。你会看到以下结果。
+
+| 本机情况 | 初始化脚本怎么做 |
+| --- | --- |
+| 已有可用服务 | 返回本机地址与工作目录。目标目录不一致时提醒核对，避免写错同名文章。 |
+| 有项目源码 | 复用已有项目，按需安装依赖和构建。保留已有代码，不自动切分支或拉取更新。 |
+| 只有 Skill | 从 [官方仓库](https://github.com/hk029/one-content-editor) 获取 `main`，缺省放到 `~/one-content-editor`，运行 `npm ci`、`npm run build` 和 `npm run local`。 |
+| 端口被其他应用使用，或目标目录有其他文件 | 停止并说明原因。可指定其他地址或空目录。 |
+
+首次启动后访问 [127.0.0.1:4176](http://127.0.0.1:4176/)。看到已有草稿时，先确认「已保存」，再从「文稿菜单 → 打开示例文稿」新建示例副本。只改主题时，Agent 可以只读 CSS。工作台不会自行把稿子发给模型，主动交给 Agent 的内容遵循对应工具的隐私设置。
+
+## 第三步，让 AI 改一处给你看
+
+> 给示例稿做一套「海边来信」。米白纸张，松绿小标题，重点用陶土红。只新建 CSS，保留正文和原主题。把可打开的链接给我。
+
+打开返回的样式链接，确认文章后点 **关联样式**。等第一版显示后，再发一句。
+
+> 引用文字再深一点，改为 `#584335`。只修改引用颜色，列出改动的那一行。
+
+此时可以在文章里看到引用变深，其余配色保留。你可以继续在 Obsidian 或 Typora 改稿，Agent 在旁边调整 CSS。两份文件各自保存，预览跟随变化。
+
+## 直接使用命令或指定已有目录
+
+以下选项供想自己运行脚本的人使用。第一组命令从已安装的 **Skill 根目录** 执行，按需选一条。把示例路径替换为实际位置。
+
+```sh
+node scripts/setup.mjs
+node scripts/setup.mjs --dir "../one-content-editor" --workspace "../articles"
+node scripts/setup.mjs --prepare-only --dir "../one-content-editor"
+```
+
+如果 GitHub 的 HTTPS 克隆连续超时，已配置 GitHub SSH 的机器可以加 `--ssh`。也可以手动解压[官方源码](https://github.com/hk029/one-content-editor/archive/refs/heads/main.zip)，用 `--dir` 传入包含 `package.json` 的文件夹。脚本会识别项目并保留非空的无关目录。
+
+已经在 **编辑器源码根目录** 时，日常只需运行 `npm run local`。默认文章目录是 `~/Documents/OneContent Editor`，仅存在旧版默认目录时会继续使用原目录。要使用现成的目录，可选下面一种方式。
 
 ```sh
 # macOS / Linux
@@ -37,27 +87,19 @@ npm run local -- "$HOME\Documents\周末专栏"
 | `WORKBENCH_PORT` | `npm run local` 和 Skill 命令的端口，默认 4176。换端口时，两个终端要设成相同值。 |
 | `WORKBENCH_FILES=off` | 关闭文件代理。已有浏览器草稿仍可编辑。 |
 
-## 让 Agent 学会工作台
+## 用命令复现一篇文稿和一套主题
 
-从工作台「文稿菜单 → AI 与本地文件」进入本页，点「下载 Agent Skill」获取压缩包。有项目源码时，可以直接说「先读 `skills/one-content-editor-skill/SKILL.md`，再用这套工具处理文稿」。也可以把整个 `one-content-editor-skill` 文件夹放到你的 Agent 技能目录。在 Codex 中使用 `$CODEX_HOME/skills`，未设置时通常是 `~/.codex/skills`。保留 `scripts/`、`references/`、`agents/` 的层级。
-
-单独的 Skill 压缩包已包含命令行工具。解压后可用 Node.js 22.12 或更新版本运行。工作台需另行启动。在其他设备、容器或远程沙箱中执行的 Agent 可能无法访问这台电脑的回环地址。
-
-**工作台不会向模型自动发送文稿。** 你让 Agent 读的文章、上传的截图或提供给模型的内容，按所选工具的隐私规则处理。只调颜色时可以只给它 CSS。
-
-## 用两分钟试一遍
-
-保持第一个终端运行。另开一个终端，进入相同项目目录。
+保持本机服务运行，另开一个终端进入源码根目录。只有 Skill 时，在 Skill 目录执行 `node scripts/one-content-editor.mjs demo`。
 
 ```sh
 npm run ai -- demo
 ```
 
-1. 先打开 `md.open` 里的本机链接，在「本地文件」中点 **打开并关联**。你会看到《河边的十分钟》。
-2. 在同一浏览器打开 `css.open`。确认当前文稿标题，点 **关联样式**。生成的「沿河」主题会成为个人模板。
-3. 在工作台中修改最后一句。等文件夹按钮显示「已关联」，打开磁盘上的 `散步.md`，能读到这句话。
-4. 在磁盘上的 `沿河.css` 里把 `--article-primary` 改为 `#ae3626`，保存。回到正文，观察「桥下有什么」小标题。
-5. 点 **本地文件 → 另存主题**，另存为 `沿河第二版.css`。回到「文章样式」调整段间距，检查新文件。第一版仍在原处。
+1. 先打开 `md.open` 里的本机链接，在「本地文件」中点 **打开并关联**。你会看到《雪夜的两个「更」》。
+2. 在同一浏览器打开 `css.open`。确认当前文稿标题，点 **关联样式**。生成的「雪夜」主题会成为个人模板。
+3. 在工作台中修改最后一句。等文件夹按钮显示「已关联」，打开磁盘上的 `湖心亭校样.md`，能读到这句话。
+4. 在磁盘上的 `雪夜.css` 里把 `--article-primary` 改为 `#ae3626`，保存。回到正文，观察「读音校对」小标题。
+5. 点 **本地文件 → 另存主题**，另存为 `雪夜第二版.css`。回到「文章样式」调整段间距，检查新文件。第一版仍在原处。
 
 ![管理当前文稿和主题的文件关联](images/files.jpg)
 
@@ -85,9 +127,9 @@ npm run ai -- theme "主题/海边来信.css" --paper "#fffaf2" --primary "#156b
 
 以 [coastal.css](examples/coastal.css) 为例，Agent 还可以自行写一份 CSS，调整图片、表格和引文。七个颜色角色和组件写法见[主题指南](plugins.md)。在「本地文件」中选择这个 CSS，编辑器会使用当前文稿预览。
 
-### 只改一处
+### 只改指定的颜色或原句
 
-> 引用文字再深一点，改成 #584335。只改引用色，列出你改动的那一行。第二段的「慢慢走」换成「沿着河走」，其他字不要动。
+需要调色用 `color`，要把文中唯一的「慢慢走」换成「沿着河走」用 `patch`。下面两条可分别执行。
 
 ```sh
 npm run ai -- color "主题/海边来信.css" quote "#584335"

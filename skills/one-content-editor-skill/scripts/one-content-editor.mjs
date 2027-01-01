@@ -26,7 +26,7 @@ OneContent Editor · 本地文稿与主题
   write 路径 --version 版本 [--from 文件]       按读取时的版本写入，避免覆盖别人的修改
   demo                                        新建一篇短文和一个主题，返回关联入口
 色值参数  ${roles.join(' / ')}。color 与 patch 可附加 --version。
-启动本机服务  npm run local -- "/path/to/articles"。可用 WORKBENCH_PORT 指定端口。
+启动本机服务  项目目录用 npm run local。从独立 Skill 启动用 node scripts/setup.mjs。
 `
 
 function check(ok, message) {
@@ -112,7 +112,7 @@ async function main() {
       headers: { Origin: origin, 'Content-Type': 'application/json', 'X-Studio-Files': '1' },
       body: JSON.stringify({ workspace, ...data }),
     }).catch(() => {
-      throw Error('无法连接 ' + origin + '，请先在项目中运行 npm run local。')
+      throw Error('无法连接 ' + origin + '。请在项目中运行 npm run local 或在 Skill 中运行 node scripts/setup.mjs。')
     })
     const result = await res.json().catch(() => ({}))
     check(res.ok && !result.error, result.error || '本地文件服务不可用。')
@@ -132,10 +132,30 @@ async function main() {
   if (action === 'demo') {
     const dir = '联动示例-' + new Date().toISOString().replace(/\D/g, '').slice(0, 17)
     const md = await save(
-      dir + '/散步.md',
-      '# 河边的十分钟\n\n今天试了一次**不带耳机**的散步。\n\n## 桥下有什么\n\n> 第一个听见的声音，是卖菜阿姨在数零钱。\n\n我在手机里记下了这段路，给它起名叫==十分钟的安静==。\n'
+      dir + '/湖心亭校样.md',
+      [
+        '# 雪夜的两个「更」',
+        '',
+        '## 读音校对',
+        '',
+        '> 是日，更定矣。',
+        '',
+        '这里读 **gēng**。天刚入夜，初更已定。',
+        '',
+        '> 湖中焉得更有此人！',
+        '',
+        '这里读 **gèng**。亭里的人以为只有自己来看雪，没想到==还有人来==。',
+        '',
+        '| 原文 | 读音 | 意思 |',
+        '| --- | --- | --- |',
+        '| 更定 | gēng | 夜里的计时单位 |',
+        '| 更有 | gèng | 还、又 |',
+        '',
+        '两句均出自张岱《湖心亭看雪》。',
+        '',
+      ].join('\n')
     )
-    const css = await save(dir + '/沿河.css', theme({}))
+    const css = await save(dir + '/雪夜.css', theme({}))
     return output({ md, css })
   }
   if (action === 'create' || action === 'write') {

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" width="1440" height="720" role="img">
+  <title>长堤一痕，湖心亭一点</title>
+  <desc>冬夜雪后，远山和长堤几乎隐入雾中。湖心小亭亮着灯，一叶载着两人的小船向亭子划去。</desc>
+  <defs>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#d2dcd9"/><stop offset=".31" stop-color="#eeeee6"/>
+      <stop offset=".54" stop-color="#f6f3ea"/><stop offset="1" stop-color="#c4d6d5"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#536f76"/><stop offset=".62" stop-color="#a3b9ba"/>
+      <stop offset="1" stop-color="#edf0e9" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#264850"/><stop offset=".56" stop-color="#587579"/>
+      <stop offset="1" stop-color="#b0c5c3" stop-opacity=".15"/>
+    </linearGradient>
+    <radialGradient id="fog">
+      <stop stop-color="#fffdf4"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="haze" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="ragged" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".024 .08" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+    <filter id="print" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3" seed="12"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="willow" fill="none" stroke="#314d50" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 Q-1-11 1-17 L-2-28 M0-12 Q6-20 5-25 M0-10 L-6-16 L-8-22 M-5-16 L-11-18"/>
+      <path stroke-width=".7" d="M-8-21 L-13-25 M-7-18 L-6-25 M-1-23 L1-28 M-2-26 L-6-31 M4-21 L10-28 M6-23 L6-30 M8-25 L12-24 M0-9 L6-12 L10-19 M5-12 L13-16"/>
+    </g>
+    <g id="pine" fill="#304f55">
+      <path d="M0 1 L-1-12 L-8-12 L-4-15 L-8-15 L-2-22 L-6-21 L-1-27 L0-35 L5-21 L2-22 L7-15 L4-15 L8-10 L1-11 L1 0Z"/>
+      <path fill="#e3eae6" d="M-7-15 L-3-19 L-2-18 L0-18 L-3-17 Z M3-15 L6-13 L1-14 Z M0-29 L2-25 L-2-25 Z"/>
+    </g>
+    <g id="grove">
+      <use href="#pine" transform="translate(-16 1) scale(.74 .45)"/>
+      <use href="#pine" transform="translate(-8) scale(.85 .76)"/>
+      <use href="#pine" transform="scale(.9 1.15)"/>
+      <use href="#pine" transform="translate(9) scale(.7 .6)"/>
+    </g>
+  </defs>
+  <path fill="url(#lake)" d="M0 0H1440V720H0Z"/>
+  <ellipse fill="url(#fog)" cx="737" cy="221" rx="684" ry="313"/>
+  <g filter="url(#ragged)">
+    <path opacity=".3" fill="url(#ink)" d="M-42 114Q40 130 94 96T196 110L221 108Q261 139 319 165T392 182L424 167L452 176Q490 140 506 148T563 129L588 135L629 161Q677 180 729 173T819 153L842 157L883 140Q931 141 980 96L1036 91L1089 123L1167 142Q1211 128 1280 63L1339 67L1408 100L1489 80V329H-42Z"/>
+    <path opacity=".53" fill="url(#ink)" d="M-80 92L30 118L104 164L168 176Q232 152 279 177L303 207L386 226Q415 211 435 205L474 219L511 217L572 238L628 247L702 274L770 295V366H-80Z"/>
+    <path opacity=".44" fill="url(#ink)" d="M615 304L674 273L704 276L769 240L841 229L877 191L927 181L962 163L997 172L1049 159L1088 162L1155 117L1192 109L1266 133L1324 94L1383 98L1463 54V370H615Z"/>
+    <path opacity=".7" fill="url(#wash)" d="M-30 176L19 182Q78 222 114 205T199 223L228 254L274 259L291 269L344 291L394 303L466 315L516 347H-30Z"/>
+    <path opacity=".78" fill="url(#wash)" d="M905 335L957 315L1014 307L1059 270L1112 262L1167 247L1206 208L1246 193L1286 178L1329 186L1362 169L1413 118L1475 132V358H905Z"/>
+    <path opacity=".48" fill="url(#wash)" d="M1167 336L1222 300L1275 286L1303 252L1342 252L1396 228L1456 197V352Z"/>
+  </g>
+  <g filter="url(#haze)" fill="#f5f3e9" opacity=".87">
+    <ellipse cx="764" cy="332" rx="864" ry="22"/><ellipse cx="247" cy="282" rx="392" ry="9"/>
+    <ellipse cx="863" cy="238" rx="412" ry="17"/><ellipse cx="1251" cy="303" rx="287" ry="9"/>
+  </g>
+  <!-- The causeway sits behind the island. -->
+  <g opacity=".8">
+    <path fill="#50696c" d="M-10 350L32 349L92 351L139 349L177 351L236 351Q271 337 302 351L420 351L509 353L714 354L487 355L326 355L273 354L0 356Z"/>
+    <path fill="#faf8f0" d="M255 355Q270 342 286 355Z"/>
+    <path d="M233 349Q270 334 304 349" fill="none" stroke="#637979" stroke-width="1.2"/>
+    <use href="#willow" transform="translate(22 351) scale(1.5 1.45)"/>
+    <use href="#willow" transform="translate(49 351) scale(-.76 .84)"/>
+    <use href="#willow" transform="translate(94 351) scale(1.18 1.25)"/>
+    <use href="#willow" transform="translate(137 350) scale(-.83 .96)"/>
+    <use href="#willow" transform="translate(198 351) scale(.87 .64)"/>
+    <use href="#willow" transform="translate(220 351) scale(.64 .72)"/>
+    <use href="#willow" transform="translate(332 351) scale(-.65 .89)"/>
+    <use href="#willow" transform="translate(361 352) scale(.72 .69)"/>
+    <use href="#willow" transform="translate(407 352) scale(.54 .53)"/>
+    <use href="#willow" transform="translate(447 353) scale(-.42 .46)"/>
+    <path fill="#f9f8f0" d="M0 348L236 349L0 350Z"/>
+  </g>
+  <g fill="#436269" opacity=".23">
+    <path d="M0 358L456 357L247 361L360 362L0 364ZM89 369L239 367L207 370ZM1181 347L1440 340V346Z"/>
+    <path d="M1353 356L1440 351V354ZM1076 364L1440 360V362ZM0 383L160 381L65 384Z"/>
+  </g>
+  <!-- A snowy roof, a fire, and a small spit of stone. -->
+  <g transform="translate(970 392)">
+    <path fill="#26464c" d="M-138 1L-88-3L-76-7L-63-6L-50-13L-31-9L-21-12L18-12L31-7L42-9L68-5L89-6L112 0L127 2Z"/>
+    <path fill="#f4f3ed" d="M-101-1L-68-8L-60-8L-46-16L-28-14L-22-13L22-13L42-10L52-7L69-8L101-3L72-4L53-3L40-6L-21-7L-42-10L-53-5L-65-5Z"/>
+    <use href="#grove" transform="translate(-52 -11) scale(.98 .9)"/>
+    <use href="#pine" transform="translate(-70 -6) scale(.7 .6)"/>
+    <use href="#grove" transform="translate(54 -7) scale(1.16 1.23)"/>
+    <use href="#pine" transform="translate(78 -6) scale(.74 .53)"/>
+    <path fill="#324d53" d="M-32-11V-15H-22V-36H-18V-15H-8V-37H-5V-15H6V-37H9V-15H19V-36H22V-15H31V-11Z"/>
+    <path fill="#243e42" d="M-34-42Q-16-38 0-63Q17-38 35-42L27-35Q0-30-28-35Z"/>
+    <path fill="#fffdf4" d="M-37-44Q-15-40 0-67Q15-40 37-44Q21-34 0-41Q-21-34-37-44Z"/>
+    <path stroke="#30464c" stroke-width="2" d="M0-60V-69"/>
+    <path fill="#c76b40" d="M-17-30H-9V-16H-17ZM-4-30H5V-16H-4ZM10-30H18V-16H10Z"/>
+    <path stroke="#ffe3a2" d="M-14-30V-18M0-30V-18M13-30V-18"/>
+    <path fill="#466267" opacity=".35" d="M-116 6L112 5L46 10L77 12L-69 12L-20 10ZM-54 18L63 15L14 19L32 21L-55 22ZM-19 29L31 26L1 30Z"/>
+    <path d="M-14 15L16 14L-6 17ZM-7 24L16 22L8 25ZM-5 32L14 32L3 34Z" fill="#c36639" opacity=".56"/>
+  </g>
+  <!-- Oar, boatman, passenger and lamp. -->
+  <g transform="translate(533 548) rotate(-5)">
+    <path d="M-231 23Q-159 12-58 7M-241-5L-55 1M-96 7L-170 12M-78 14L-124 20" stroke="#fffdf6" stroke-width="2" fill="none"/>
+    <path fill="#19373b" d="M-72-9Q-39-2 22-5L58-9Q68-11 78-17L59-2Q43 3 15 4L-48 4Q-60 2-72-9Z"/>
+    <path stroke="#966c50" stroke-width="2" fill="none" d="M-60-5Q-16 3 58-7"/>
+    <g fill="#233337">
+      <circle cx="-40" cy="-37" r="4.8"/><path d="M-50-36L-41-46L-30-40L-36-39Z"/>
+      <path d="M-48-7L-45-18L-46-28Q-41-37-35-30L-29-20L-21-24L-20-21L-31-15L-37-21L-34-6Z"/>
+      <circle cx="27" cy="-23" r="5.4"/>
+      <path d="M14-6L17-17Q22-24 29-19L39-9L42-6Z"/>
+    </g>
+    <path stroke="#463a2c" stroke-width="1.9" d="M-83 14L-16-26"/>
+    <path fill="#324447" d="M-93 19L-81 8L-69 6L-81 16Z"/>
+    <path fill="#a9512b" d="M4-6L5-16L13-16L13-6Z"/><circle cx="9" cy="-13" r="3" fill="#ffd692"/>
+    <path fill="#394f51" opacity=".48" d="M-63 7L56 6L27 10L43 12L-55 13L-13 10ZM-45 17L46 15L3 20ZM-35 25L33 23L17 26Z"/>
+  </g>
+  <g fill="#49676b" opacity=".21">
+    <path d="M132 567L318 566L216 570ZM79 600L150 599L111 601ZM533 581L692 578L609 581ZM-16 628L302 624L-16 632Z"/>
+    <path d="M918 553L1215 548L1165 552ZM1060 564L1257 560L1205 563ZM1346 625L1440 619V622ZM765 675L1301 672L1297 674Z"/>
+    <path d="M298 492L490 490L358 493ZM1074 445L1441 441L1440 443ZM803 468L932 466L892 468Z"/>
+  </g>
+  <path fill="#fff" filter="url(#print)" opacity=".12" d="M0 0H1440V720H0Z"/>
+</svg>

@@ -329,19 +329,54 @@ type Display = {
   boxes: ReturnType<typeof BlockWrapper.set>
   options: LiveOptions
 }
+const referenceKey = (label: string) => label.trim().replace(/\s+/g, ' ').toLowerCase()
+const abbreviation = /^\*\[([^\]\n]+)\]:[ \t]*(\S.*)$/
+
+// Resolve forward references once per edit. Fenced examples and frontmatter are not definitions.
+function referenceIndex(tree: ReturnType<typeof mdParser.parse>, md: string, prefix: number) {
+  const urls = new Map<string, string>()
+  const terms = new Map<string, string>()
+  if (md.includes(']:')) {
+    tree.iterate({
+      enter(n) {
+        if (n.to <= prefix || n.name === 'FencedCode' || n.name === 'CodeBlock') return false
+        if (n.from < prefix) return
+        if (n.name === 'LinkReference') {
+          const label = n.node.getChild('LinkLabel')
+          const url = n.node.getChild('URL')
+          if (label && url && md[label.from + 1] !== '^') {
+            const key = referenceKey(md.slice(label.from + 1, label.to - 1))
+            if (!urls.has(key)) urls.set(key, md.slice(url.from, url.to).replace(/^<(.+)>$/, '$1'))
+          }
+          return false
+        }
+        if (n.name === 'Paragraph' && md.startsWith('*[', n.from)) {
+          const entry = abbreviation.exec(md.slice(n.from, n.to))
+          if (entry && !terms.has(entry[1])) terms.set(entry[1], entry[2])
+        }
+      },
+    })
+  }
+  return { urls, terms }
+}
+
 export function liveMarkdown(initial: LiveOptions, actions: LiveActions) {
   let cachedCode = new Map<string, ReturnType<typeof codeTokens>>()
   let cachedDoc: EditorState['doc'] | undefined
   let blocks: BlockRef[] = []
   let tree: ReturnType<typeof mdParser.parse>
+  let refs: ReturnType<typeof referenceIndex>
   function build(state: EditorState, options: LiveOptions): Display {
     const nextCode = new Map<string, ReturnType<typeof codeTokens>>()
     const doc = state.doc
     const md = doc.toString()
+    const meta = readFrontmatter(md)
+    const prefix = md.length - meta.body.length
     if (doc !== cachedDoc) {
       cachedDoc = doc
       tree = treeFor(doc)
       blocks = articleBlocks(md)
+      refs = referenceIndex(tree, md, prefix)
     }
     const { from, to, head, empty } = options.picking
       ? { from: -1, to: -1, head: -1, empty: false }
@@ -365,8 +400,6 @@ export function liveMarkdown(initial: LiveOptions, actions: LiveActions) {
       if (atom) atomic.push(range)
     }
     const syntax = (a: number, b: number, show: boolean) => (show ? mark(a, b, 'md-syntax') : hide(a, b))
-    const meta = readFrontmatter(md)
-    const prefix = md.length - meta.body.length
     if (!options.source)
       for (const block of blocks) {
         if (block.from < prefix || block.kind === 'table' || block.kind === 'image') continue
@@ -463,6 +496,30 @@ export function liveMarkdown(initial: LiveOptions, actions: LiveActions) {
               hide(a, a + footnote[0].length, new NoteNumber(noteNumbers.get(id)!))
             return false
           }
+        }
+        if (name === 'HardBreak') {
+          // Keep the actual line break; only the Markdown marker should disappear.
+          if (raw.startsWith('\\')) syntax(a, a + 1, inside(a, a + 1))
+          return false
+        }
+        const term = name === 'Paragraph' && md[a] === '*' && abbreviation.exec(raw)
+        if (name === 'LinkReference' || term) {
+          lineClass(a, 'md-note')
+          const label = name === 'LinkReference' ? n.node.getChild('LinkLabel') : null
+          const end = term ? a + 2 + term[1].length : label && label.to - 1
+          if (end && !inside(a, b)) {
+            hide(a, a + (term ? 2 : 1))
+            hide(end, end + 1)
+          }
+          guarded.push([a, b])
+          return false
+        }
+        if (name === 'Autolink') {
+          mark(a + 1, b - 1, 'md-link', { title: raw.slice(1, -1) })
+          syntax(a, a + 1, inside(a, b))
+          syntax(b - 1, b, inside(a, b))
+          guarded.push([a, b])
+          return false
         }
         if (name === 'Escape' && !inside(a, b)) {
           hide(a, a + 1)
@@ -604,13 +661,15 @@ export function liveMarkdown(initial: LiveOptions, actions: LiveActions) {
         }
         if (name === 'Link') {
           const url = n.node.getChild('URL')
-          if (url) {
-            const close = md.lastIndexOf(']', url.from)
-            if (close > a) {
-              mark(a + 1, close, 'md-link', { title: md.slice(url.from, url.to) })
-              syntax(a, a + 1, inside(a, b))
-              syntax(close, b, inside(a, b))
-            }
+          const label = n.node.getChild('LinkLabel')
+          const close = n.node.getChildren('LinkMark')[1]?.from
+          if (close === undefined) return
+          const key = (label && md.slice(label.from + 1, label.to - 1)) || md.slice(a + 1, close)
+          const target = url ? md.slice(url.from, url.to) : refs.urls.get(referenceKey(key))
+          if (target) {
+            mark(a + 1, close, 'md-link', { title: target })
+            syntax(a, a + 1, inside(a, b))
+            syntax(close, b, inside(a, b))
           }
         }
       },
@@ -623,6 +682,15 @@ export function liveMarkdown(initial: LiveOptions, actions: LiveActions) {
         if (!line.text) {
           lineClass(line.from, 'md-gap')
           continue
+        }
+        if (refs.terms.size) {
+          for (const match of line.text.matchAll(/[\p{L}\p{N}_.+-]+/gu)) {
+            const title = refs.terms.get(match[0])
+            if (!title) continue
+            const start = line.from + match.index!
+            const end = start + match[0].length
+            if (!guarded.some(([lo, hi]) => start < hi && end > lo)) mark(start, end, 'md-abbr', { title })
+          }
         }
         for (const match of line.text.matchAll(
           /\$([^$\n]+)\$|\+\+([^+\n]+)\+\+|(?<!~)~([^~\s]+)~(?!~)|\^([^\^\s]+)\^/g
