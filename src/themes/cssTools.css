@@ -1,0 +1,228 @@
+.article-css-actions {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f5f8f6;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #e5ece7;
+}
+.studio .article-styles .article-css-actions button {
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 1px;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: #315d46;
+}
+.article-css-actions i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #16845a;
+}
+.css-dialog {
+  padding: 0;
+  width: min(1160px, 96vw);
+  height: min(840px, 92dvh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  color: #23372e;
+  font-size: 13px;
+  box-shadow: 0 24px 84px #162a2042;
+}
+.css-dialog::backdrop {
+  background: rgba(21, 37, 30, 0.32);
+}
+.css-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.css-dialog header,
+.css-dialog footer,
+.css-tools-row,
+.css-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.css-dialog header {
+  padding: 12px 18px;
+  border-bottom: 1px solid #dfe7e1;
+  font-size: 16px;
+}
+.css-dialog header > span {
+  color: #6a7c70;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.css-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  min-height: 0;
+}
+.css-source,
+.css-preview {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.css-source {
+  border-right: 1px solid #dfe7e1;
+}
+.css-tools-row {
+  flex: none;
+  min-height: 41px;
+  padding: 5px 12px;
+  background: #f6f8f7;
+  border-bottom: 1px solid #e6eee8;
+  color: #50695b;
+  font-size: 12px;
+  gap: 4px;
+  overflow-x: auto;
+}
+.css-tools-row strong {
+  margin-inline: 5px auto;
+}
+.css-tools-row > span {
+  padding-right: 8px;
+  color: #718478;
+  font-size: 11px;
+}
+.studio .article-styles .css-tools-row button {
+  flex: none;
+  padding: 4px 6px;
+}
+.css-mirror {
+  flex: 1;
+  min-height: 0;
+}
+.css-mirror .cm-editor {
+  height: 100%;
+  color: #374657;
+  outline: none;
+  font-size: 13px;
+}
+.css-mirror .cm-editor .cm-scroller {
+  font:
+    13px/1.75 Menlo,
+    Consolas,
+    monospace;
+  overscroll-behavior: contain;
+}
+.css-mirror .cm-content {
+  padding-block: 14px 60px;
+  caret-color: #175d4a;
+}
+.css-mirror .cm-gutters {
+  background: #f7f9f8;
+  border: 0;
+  color: #879289;
+}
+.css-mirror .cm-lineNumbers .cm-gutterElement {
+  padding: 0 10px;
+}
+.css-mirror .cm-line {
+  padding-inline: 10px;
+}
+.css-mirror .hljs-selector-class,
+.css-mirror .hljs-selector-id {
+  color: #02744f;
+}
+.css-mirror .hljs-selector-tag {
+  color: #1358a7;
+  font-weight: 600;
+}
+.css-mirror .hljs-attribute {
+  color: #784692;
+}
+.css-mirror :is(.hljs-number, .hljs-string, .hljs-selector-pseudo) {
+  color: #ad4d1e;
+}
+.css-mirror .hljs-comment {
+  color: #73857a;
+}
+.css-mirror .hljs-built_in {
+  color: #1e6180;
+}
+.css-paper {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.css-paper > .wechat-article {
+  min-height: 100%;
+  padding: 26px 6% 55px !important;
+}
+.css-dialog footer {
+  border-top: 1px solid #dfe7e1;
+  padding: 12px 16px;
+  justify-content: space-between;
+  color: #516c5c;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.css-dialog footer > div:first-child {
+  flex: 1 1 250px;
+}
+.css-dialog footer .css-warning {
+  color: #8a5218;
+}
+.css-buttons {
+  margin-left: auto;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.studio .article-styles .css-buttons button {
+  padding: 7px 9px;
+}
+.studio .article-styles .css-buttons .css-apply {
+  color: #fff;
+  background: #176447;
+  padding-inline: 16px;
+}
+.studio .article-styles .css-buttons .css-apply:enabled:hover {
+  color: #fff;
+  background: #124e38;
+}
+@media (max-width: 740px) {
+  .css-grid {
+    grid-template-columns: 100%;
+    grid-template-rows: 52% 48%;
+  }
+  .css-source {
+    border: 0;
+  }
+  .css-preview {
+    border-top: 1px solid #dfe7e1;
+  }
+  .css-tools-row {
+    min-height: 32px;
+    padding: 3px 5px;
+  }
+  .css-dialog footer {
+    padding: 8px;
+  }
+  .css-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .studio .article-styles .css-buttons button {
+    padding-inline: 4px;
+  }
+  .studio .article-styles .css-buttons .css-apply {
+    padding-inline: 8px;
+  }
+}

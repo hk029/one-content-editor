@@ -1,0 +1,74 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  accent-color: #146648;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.button {
+  border: 0;
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  transition: 0.16s ease;
+}
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.button.primary {
+  color: white;
+  background: #242424;
+}
+.button.primary:hover {
+  background: #050505;
+}
+.button.secondary {
+  color: #444;
+  background: #efefed;
+}
+.button.subtle {
+  color: #555;
+  background: #f0f0ee;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

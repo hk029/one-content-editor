@@ -1,0 +1,10 @@
+dist
+dist-extended
+artifacts
+node_modules
+LICENSE
+licenses
+package-lock.json
+public/examples
+docs/images
+scripts/source-files.txt

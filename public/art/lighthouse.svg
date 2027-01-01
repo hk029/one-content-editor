@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800" role="img" aria-label="海边的灯塔与日落">
+  <defs>
+    <clipPath id="coast"><circle cx="200" cy="201" r="181"/></clipPath>
+  </defs>
+  <g clip-path="url(#coast)">
+    <rect width="400" height="400" fill="#fbe6bf"/>
+    <circle fill="#f48d50" cx="265" cy="150" r="75"/>
+    <path fill="#fff8e4" d="M0 134h67q4-17 30-15c14-24 45-19 54-3 12-3 24 3 27 12l35 4v4H0zM260 201q6-8 20-8 8-16 33-12 26-26 49 0 16-2 22 11l43 8v3H260z"/>
+    <path fill="#7db8aa" d="M0 224l54-7 54 15 30-4 89-9 23-6 31 2 47 21 75-5v174H0z"/>
+    <path fill="#237569" d="M0 248c65-11 91 20 170 20s145-36 238-19v164H0z"/>
+    <path d="M10 269q91-4 180 18t227-11M72 329q59-17 141 9t157-21" fill="none" stroke="#cce3d2" stroke-width="5"/>
+    <path fill="#123d39" d="M0 224l49 6 40-24 108 7 42 39 55 20-81 3 14 9-128 10-83-5zM0 323q84-42 218 28t208-45v120H0z"/>
+    <path fill="#427a59" d="M3 240l90-44 69-1 43 11 41 42-81-20-86 5z"/>
+    <path d="M58 250l88-9 29 11 33 3-59 7-75-2zm83 86l32 5 43 15-55-8z" fill="#86b888"/>
+    <g stroke="#153d39" stroke-width="5" stroke-linejoin="round">
+      <path fill="#fffbef" d="M110 219l15-108h35l15 108z"/>
+      <path fill="#dc623c" d="M119 146h47l3 26h-54z"/>
+      <path fill="#f0c35e" d="M123 80h39v28h-39z"/>
+      <path d="M114 83l28-23 29 23zm2 23h53v10h-53z" fill="#164c43"/>
+      <path d="M142 47v18m0 19v22m-4 111v-17q0-8 6-8t6 8v17" fill="#153d39"/>
+      <path fill="#fff3cd" d="M174 219v-32h36v32z"/>
+      <path fill="#e37647" d="M163 188l29-19 28 19z"/>
+    </g>
+    <g fill="none" stroke="#17453c" stroke-linecap="round" stroke-width="5">
+      <path d="M214 92q13-3 21 10 6-14 20-15m14 18q9 0 15 8 6-11 17-9m-45 37q-9-1-15 9-8-9-16-7"/>
+    </g>
+    <g fill="#fff5d9">
+      <path d="M243 240h70l-37 4zM261 257h87l-42 5zM116 308h84l-59 4zM249 311h85l-41 4zM40 277h41l-24 4z"/>
+    </g>
+  </g>
+</svg>

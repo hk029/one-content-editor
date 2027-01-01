@@ -1,0 +1,378 @@
+.studio .documents .doc-shortcuts .files-button.connected {
+  color: #146648;
+  box-shadow: inset 0 0 0 1px #bfddcd;
+}
+.studio .documents .doc-shortcuts .files-button.warning {
+  color: #934914;
+  background: #fff0d9;
+}
+@media (max-width: 1250px) {
+  .studio .files-button span {
+    display: none;
+  }
+  .studio .documents .doc-shortcuts .files-button {
+    padding: 7px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1070px) {
+  .studio .doc-shortcuts .docs-toggle span {
+    display: none;
+  }
+}
+@media (max-width: 465px) {
+  .studio .doc-shortcuts .docs-toggle span {
+    display: none;
+  }
+  .studio .documents .doc-shortcuts .doc-new > span {
+    display: none;
+  }
+}
+dialog.file-manager {
+  --accent: #176648;
+  --line: #e0e7e1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: auto;
+  width: min(680px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  color: #243e32;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 25px 110px #16342632;
+  overscroll-behavior: contain;
+}
+.file-manager::backdrop {
+  background: rgba(20, 39, 30, 0.29);
+  backdrop-filter: blur(3px);
+}
+.file-manager :is(p, h2) {
+  margin: 0;
+}
+.file-manager .fm-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.file-manager header {
+  padding: 22px 25px 18px;
+}
+.file-manager header > div {
+  min-width: 0;
+  flex: 1;
+}
+.file-manager .fm-logo,
+.file-manager .fm-kind {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 13px;
+  color: var(--accent);
+  background: #eaf5ec;
+}
+.file-manager h2 {
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  font-weight: 650;
+}
+.studio .file-manager .fm-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+  color: #60746a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.file-manager .fm-path[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.studio .file-manager .fm-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: #456052;
+  flex: none;
+}
+.studio .file-manager .fm-icon:hover:not(:disabled) {
+  background: #f0f5f0;
+}
+.file-manager button:disabled {
+  opacity: 0.6;
+}
+.file-manager .fm-tip {
+  padding: 0 25px 16px;
+  font-size: 12px;
+  color: #63726b;
+}
+.file-manager .fm-link {
+  margin: 0 23px 10px;
+  padding: 10px 12px;
+  background: #f0f8f3;
+  border-radius: 9px;
+  color: #1a6548;
+  font-size: 13px;
+}
+.file-manager .fm-link.paused {
+  background: #fff4df;
+  color: #844116;
+}
+.file-manager .fm-link p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.file-manager .fm-link strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.file-manager .fm-link span {
+  font-size: 12px;
+}
+.studio .file-manager .fm-link button {
+  font-size: 12px;
+  border-left: 1px solid #b5c3bb;
+  padding-left: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.file-manager .fm-tools {
+  padding: 12px 22px;
+  border-block: 1px solid var(--line);
+  background: #f8faf8;
+}
+.file-manager nav {
+  flex: 1;
+  overflow: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.file-manager nav span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.studio .file-manager nav button {
+  font-size: 13px;
+  font-weight: 550;
+  color: #4f6b5e;
+}
+.studio .file-manager nav button:hover,
+.studio .file-manager .fm-path:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.file-manager .fm-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #53675d;
+  background: #fff;
+  width: min(35%, 185px);
+  border-radius: 8px;
+  padding: 7px 10px;
+  border: 1px solid #dce4de;
+}
+.studio .file-manager .fm-search input {
+  border: none;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px;
+  color: #254132;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+.file-manager .fm-search:focus-within {
+  border-color: #4d9f78;
+  box-shadow: 0 0 0 3px #46926317;
+}
+.file-manager .fm-list {
+  max-height: min(40dvh, 390px);
+  min-height: min(27dvh, 230px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 10px;
+}
+.studio .file-manager .fm-entry {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 64px 68px 85px;
+  gap: 10px;
+  padding: 12px 14px;
+  align-items: center;
+  border-radius: 9px;
+  line-height: 1.5;
+  text-align: left;
+}
+.studio .file-manager .fm-entry:not(:disabled):hover {
+  background: #f4f8f5;
+}
+.file-manager .fm-entry strong {
+  font-weight: 540;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-manager .fm-kind {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.file-manager .css .fm-kind {
+  color: #695591;
+  background: #f2effb;
+}
+.file-manager .folder .fm-kind {
+  color: #ae7125;
+  background: #fff2d9;
+}
+.file-manager :is(time, small) {
+  color: #60746a;
+  font-size: 12px;
+  text-align: right;
+}
+.file-manager .fm-action {
+  grid-column: -2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #156044;
+}
+.file-manager .fm-empty {
+  min-height: min(27dvh, 230px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64776e;
+  padding: 20px;
+}
+.file-manager .fm-empty strong {
+  color: #314e40;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.file-manager :is(form, footer) {
+  padding: 18px 24px 20px;
+  border-top: 1px solid var(--line);
+}
+.file-manager .fm-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff3e8;
+  color: #933815;
+  font-size: 13px;
+  padding: 10px 24px;
+}
+.file-manager footer span,
+.file-manager footer.fm-line p {
+  flex: 1;
+  min-width: 0;
+  color: #385748;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.file-manager :is(form, footer) p {
+  font-size: 12px;
+  color: #63776b;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.file-manager form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.studio .file-manager form input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  font: inherit;
+  color: #203e30;
+  border: 1px solid #c9d6cd;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.studio .file-manager :is(.fm-primary, .fm-secondary) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 550;
+  font-size: 13px;
+  justify-content: center;
+  padding: 8px 13px;
+  min-height: 36px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.studio .file-manager .fm-primary {
+  background: #156648;
+  color: #fff;
+}
+.studio .file-manager .fm-secondary {
+  box-shadow: inset 0 0 0 1px #c7d9cf;
+  background: #fff;
+  color: var(--accent);
+}
+.studio .file-manager .fm-primary:not(:disabled):hover {
+  background: #0d4f36;
+}
+.studio .file-manager .fm-secondary:not(:disabled):hover {
+  background: #edf6f0;
+}
+@media (max-width: 550px) {
+  .file-manager :is(header, .fm-tools, footer, form) {
+    padding-inline: 14px;
+  }
+  .studio .file-manager .fm-entry {
+    grid-template-columns: 32px minmax(0, 1fr) 78px;
+    padding: 10px 6px;
+  }
+  .file-manager :is(time, small),
+  .file-manager footer span {
+    display: none;
+  }
+  .file-manager .fm-line {
+    gap: 6px;
+  }
+  .file-manager .fm-link {
+    margin-inline: 12px;
+  }
+  .file-manager .fm-link .fm-line {
+    flex-wrap: wrap;
+  }
+  .file-manager .fm-link strong {
+    min-width: 38%;
+  }
+  .file-manager .fm-search {
+    width: 38%;
+    padding: 7px;
+  }
+  .file-manager footer .fm-line {
+    justify-content: flex-end;
+  }
+  .studio .file-manager :is(.fm-primary, .fm-secondary) {
+    padding: 7px 10px;
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 378" width="1440" height="378" role="img" aria-labelledby="intro description">
+  <title id="intro">OneContent Editor · 一份内容，多种呈现。</title>
+  <desc id="description">一篇 Markdown 文稿，排成公众号文章和带封面的三张阅读卡片。</desc>
+  <defs>
+    <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#40816b" opacity=".12"/></pattern>
+    <clipPath id="frame"><rect width="1440" height="378" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1440" height="378" fill="#f2f4ea"/>
+    <rect x="496" width="974" height="378" fill="url(#grid)"/>
+    <path d="M702 380C839 216 943 371 1051 251S1292 136 1444 240V390Z" fill="#e0ebe1"/>
+    <path d="M836 392q111-122 233-61t250-10 162-20" stroke="#fefcf0" stroke-width="5" fill="none"/>
+    <g font-family="Inter, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+      <rect x="70" y="62" width="62" height="62" rx="15" fill="#145648"/>
+      <path d="M83 77h10c5 0 8 3 8 8v26c0-4-3-7-8-7H83zm36 0h-10c-5 0-8 3-8 8v26c0-4 3-7 8-7h10z" fill="#fffbee"/>
+      <path d="M101 84v27" stroke="#145648" stroke-width="3"/>
+      <path d="M108 77h7v16l-3.5-4-3.5 4z" fill="#eba552"/>
+      <text x="153" y="101" font-size="21" font-weight="650" fill="#235d4e" letter-spacing="3.5">ONE CONTENT, MANY FORMATS.</text>
+      <text x="65" y="220" font-size="72" font-weight="800" letter-spacing="-2" fill="#123e34">OneContent Editor</text>
+      <text x="71" y="291" font-size="31" fill="#45695e">Markdown 写作　·　公众号排版　·　多图导出</text>
+    </g>
+    <g transform="translate(798,41) rotate(-9,100,155)">
+      <rect x="4" y="9" width="235" height="297" rx="16" fill="#233126" opacity=".1"/>
+      <rect width="235" height="297" rx="16" fill="#fffdf7" stroke="#b6cabb" stroke-width="2"/>
+      <g stroke-linecap="round" fill="none" stroke-width="9">
+        <path d="M31 91h155M31 115h98M31 139h147M31 225h110M31 248h156" stroke="#d3dfd7"/>
+        <path d="M31 48h121" stroke="#145648" stroke-width="16"/>
+        <path d="M31 186h8m13 0h80" stroke="#dd9852" stroke-width="11"/>
+      </g>
+    </g>
+    <g transform="translate(997,28)">
+      <rect x="3" y="8" width="241" height="316" rx="15" fill="#0a1d17" opacity=".1"/>
+      <rect width="241" height="316" rx="15" fill="#145648"/>
+      <g stroke="#fbf7e6" stroke-linecap="round">
+        <path d="M32 48h131M32 83h105" stroke-width="19"/>
+        <path d="M30 120h88" stroke-width="7" opacity=".5"/>
+      </g>
+      <circle cx="138" cy="213" r="53" fill="#f5ad55"/>
+      <path d="M0 216q67-47 131 15t110-1v71q0 15-15 15H15q-15 0-15-15Z" fill="#90c6a9"/>
+      <path d="M0 267q54 17 117-13t124-33v80q0 15-15 15H15q-15 0-15-15Z" fill="#287a66"/>
+      <path d="M41 292q40-10 60-9m11-12q36-12 59-11" fill="none" stroke="#f8f3d9" stroke-width="4" stroke-linecap="round"/>
+      <path d="M159 138q14-4 21 9 7-14 20-12" stroke="#b1d6c0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1171,76) rotate(10,98,135)">
+      <rect x="3" y="9" width="189" height="256" rx="15" fill="#183828" opacity=".1"/>
+      <rect width="189" height="256" rx="15" fill="#fffdf7" stroke="#b6cabb" stroke-width="2"/>
+      <rect x="23" y="30" width="29" height="24" rx="6" fill="#edac65"/>
+      <g stroke-linecap="round" fill="none">
+        <path d="M68 42h72" stroke="#145648" stroke-width="13"/>
+        <path d="M26 83h139M26 104h119M26 125h128M26 192h128M26 213h79" stroke="#d2dfd5" stroke-width="8"/>
+        <path d="M28 155h105" stroke="#71ae90" stroke-width="12"/>
+      </g>
+    </g>
+  </g>
+</svg>

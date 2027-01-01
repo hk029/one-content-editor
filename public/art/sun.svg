@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240" role="img" aria-label="山谷与朝阳">
+  <circle cx="120" cy="120" r="111" fill="#f0e8cf"/>
+  <circle cx="135" cy="99" r="55" fill="#e4ad50"/>
+  <path d="M10 136q56-76 135 5t85-5q-8 83-104 94-109-7-116-94" fill="#3d8873"/>
+  <path d="M35 191q144-117 195-58-19 94-107 98-53-1-88-40" fill="#1b5343"/>
+  <path d="M72 205q33-29 70-32t71-16" stroke="#ecc968" stroke-width="3" fill="none"/>
+  <path d="M55 81q13-7 23 3 8-17 21-17" fill="none" stroke="#285844" stroke-width="4" stroke-linecap="round"/>
+</svg>

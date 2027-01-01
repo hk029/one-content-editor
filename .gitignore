@@ -1,0 +1,32 @@
+# Dependencies and generated binaries
+node_modules/
+dist/
+dist-extended/
+artifacts/
+coverage/
+*.tsbuildinfo
+.vite/
+*.log
+
+# Keep deployment secrets, user documents and local plugin entries out of Git.
+.env
+.env.*
+!.env.example
+.private/
+local/
+uploads/
+drafts/
+*.local.*
+*.pem
+*.p12
+*.key
+.npmrc
+
+# Local tools
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+test-results/
+playwright-report/

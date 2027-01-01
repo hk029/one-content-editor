@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-label="从面包店到灯塔的三站步行路线">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#dbd5b9"/></pattern>
+    <pattern id="waves" width="76" height="42" patternUnits="userSpaceOnUse"><path d="M0 6q19 13 38 0T76 6" fill="none" stroke="#f5f2de" stroke-width="3" opacity=".6"/></pattern>
+    <path id="land" d="M0 0H1200V135q-80 8-170 78c-91 70-188 24-233 95s-79 136-224 106S400 550 290 494 90 510 0 553Z"/>
+  </defs>
+  <rect width="1200" height="590" fill="#80c4b6"/>
+  <rect y="100" width="1200" height="490" fill="url(#waves)"/>
+  <use href="#land" stroke="#1c796d" stroke-width="36" fill="#f8ebc9"/>
+  <use href="#land" stroke="#fbce80" stroke-width="18" fill="url(#dots)"/>
+  <g stroke="#fff9e9" stroke-width="26" fill="none">
+    <path d="M-20 106h445c122 0 115 102 230 102h70c99 0 98-125 161-125h339M66-15v464m353-462v305l-102 109-39 64M295-3v302m375-310v140"/>
+    <path d="M-10 316h174q71 5 127-29l93-53 107 22"/>
+  </g>
+  <g fill="#aec78c">
+    <path d="M503 10h130v137q-48 1-81-35L503 72z"/>
+    <rect x="103" y="132" width="140" height="56" rx="11"/>
+    <rect x="759" y="29" width="33" height="84" rx="8"/>
+  </g>
+  <g fill="#d9cba4">
+    <path d="M115 30h100v42H115zm118 0h30v42h-30zm96 116h54v65h-54zm116 0h56v65h-56zm-112-99h50v25h-50zM88 355h63v68H88zm85 0h78v68h-78z"/>
+  </g>
+  <g stroke="#bc492e" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M192 312Q392 174 449 244q69 95 142 75c141-39 77-139 198-147q120-8 183-49" stroke-width="8" stroke-dasharray="12 17"/>
+  </g>
+  <g stroke="#1a4b42" stroke-width="5" stroke-linejoin="round">
+    <path d="M133 288v-69h114v69z" fill="#fff8d8"/>
+    <path d="M125 242l16-37h98l16 37q-9 15-23 0-14 15-28 0-14 15-28 0-14 15-28 0-14 15-23 0" fill="#e17a45"/>
+    <path d="M156 288v-25h16v25m18-26h38v14h-38z" fill="#7cbaaa"/>
+    <path d="M618 325v17h-18v16h-18v16h-18v18l82 12v-79z" fill="#fff4d2"/>
+    <path d="M585 171l-21-16m-2 39l-32-8m67-34l-1-26" stroke-width="4" stroke-linecap="round"/>
+    <path d="M933 182l12-97h47l12 97z" fill="#fffae6"/>
+    <path d="M938 133h60l3 21h-65z" fill="#e8763b"/>
+    <path d="M943 85V63h52v22z" fill="#f3be5d"/>
+    <path d="M932 64l37-27 37 27zm4 19h66v12h-66z" fill="#20493d"/>
+    <path d="M969 23v17m-2 25v19"/>
+  </g>
+  <g fill="#fffaf0" stroke="#c54e2d" stroke-width="7">
+    <circle cx="191" cy="309" r="13"/><circle cx="597" cy="318" r="13"/><circle cx="967" cy="198" r="13"/>
+  </g>
+  <g transform="translate(926 387) rotate(-12)" stroke="#174e45" stroke-width="5" stroke-linejoin="round">
+    <path d="M0 0h144l-27 30H29z" fill="#eeb45b"/>
+    <path d="M74-102v93H9z" fill="#fff7e0"/>
+    <path d="M84-66v57h44z" fill="#e37342"/>
+  </g>
+  <g fill="none" stroke="#fff8df" stroke-width="6" stroke-linecap="round"><path d="M810 471q20-12 38 0t42 0m78 21q20-12 38 0t42 0M540 513q20-12 38 0t42 0"/></g>
+</svg>

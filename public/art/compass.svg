@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300" role="img" aria-label="指向东北的指南针">
+  <g fill="none" stroke="#75dccc">
+    <circle cx="150" cy="150" r="123" stroke-width="2"/>
+    <circle cx="150" cy="150" r="109" stroke-width="12" stroke-dasharray="2.4 11.3"/>
+    <circle cx="150" cy="150" r="88" fill="#193e57"/>
+    <path stroke-dasharray="4 5" d="M150 23v254M23 150h254"/>
+    <path d="M150 7v35M7 150h35M150 258v35M258 150h35" stroke-width="4"/>
+  </g>
+  <path d="M229 67l-55 107-49-47z" fill="#eaf9ea"/>
+  <path d="M229 67l-55 107-24-24z" fill="#7adfc9"/>
+  <path d="M72 233l53-106 49 47z" fill="#ebb267"/>
+  <path d="M72 233l78-83 24 24z" fill="#ea7e51"/>
+  <circle cx="150" cy="150" r="12" fill="#173749" stroke="#fff5d8" stroke-width="4"/>
+</svg>

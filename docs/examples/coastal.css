@@ -1,0 +1,42 @@
+/* 先复制当前个人模板，再从「文章样式 → 导入 CSS」预览。 */
+#write {
+  --article-primary: #116b57;
+  --article-heading: #163d38;
+  --article-text: #233c37;
+  --article-strong: #9a4124;
+  --article-quote: #245447;
+  --article-highlight: #ffd580;
+  --article-paper: #fffdf8;
+  color: var(--article-text);
+  background-color: var(--article-paper);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#write h2 {
+  color: var(--article-heading);
+  font-size: 22px;
+  padding-left: 12px;
+  border-left: 4px solid var(--article-primary);
+}
+
+#write strong {
+  color: var(--article-strong);
+  font-weight: 700;
+}
+
+#write blockquote {
+  color: var(--article-quote);
+  background-color: #edf5ee;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+#write mark {
+  background-color: var(--article-highlight);
+  color: var(--article-text);
+}
+
+#write img {
+  border-radius: 8px;
+}
